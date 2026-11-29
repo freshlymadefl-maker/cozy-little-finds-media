@@ -20,6 +20,23 @@ NOTES = {
  "n7": ["the elf hasn't moved", "since tuesday.", "neither have i."],
  "n8": ["gift for my husband:", "the thing he bought", "himself in november."],
  "n9": ["dear santa,", "cash."],
+ "n10": ["dear santa,", "define \"good.\""],
+ "n11": ["dear santa,", "i can explain."],
+ "n12": ["dear santa,", "before i explain,", "how much do you", "already know?"],
+ "n13": ["dear santa,", "this year i'd like", "a fat bank account", "and a skinny body.", "please don't mix them", "up like last year."],
+ "n14": ["the amazon driver", "knows more about", "my christmas plans", "than my husband."],
+ "n15": ["if my husband asks,", "that box was", "already here."],
+ "n16": ["went to target", "for tape.", "pray for me."],
+ "n17": ["my kids'", "christmas list:", "updated hourly."],
+ "n18": ["all i want", "for christmas", "is a nap and for", "everyone to find", "their own shoes."],
+ "n19": ["expectation:", "cozy christmas.", "reality: tape,", "receipts and a", "mild breakdown."],
+ "n20": ["i'm not saying", "i'm santa, but", "have you ever seen", "us in the same room?"],
+ "n21": ["december:", "when every purchase", "is technically a gift."],
+ "n22": ["santa gets the credit.", "mom gets the", "credit card bill."],
+ "n23": ["my christmas spirit", "comes in waves.", "mostly 9 to 11pm,", "with wine."],
+ "n24": ["it's not a package.", "it's a surprise", "for future me."],
+ "n25": ["the most wonderful", "time of the year", "to check my bank", "account with", "one eye closed."],
+ "n26": ["told myself i'd", "start shopping early.", "it's december 2nd."],
 }
 
 
