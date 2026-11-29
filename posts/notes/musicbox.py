@@ -1,66 +1,102 @@
-"""Synthesize soft music-box versions of public-domain carols (no downloads, no licensing).
-Writes carol_*.wav (8s, 44.1kHz stereo) and muxes them into nX_tt.mp4 for TikTok.
-Usage: python musicbox.py n1 n2 ...   (rotates carols by note number)"""
+"""v2: warmer arrangement of public-domain carols (celesta melody + soft piano chords + bass + reverb).
+No downloads/licensing. Writes carol_*.wav and muxes into nX_tt.mp4 for TikTok.
+Usage: python musicbox.py n1 n2 ...   (carol rotates by note number)"""
 import subprocess, sys, wave
 import numpy as np
 
 SR = 44100
-N = {"C": -9, "D": -7, "E": -5, "F": -4, "G": -2, "A": 0, "B": 2}
+SEMI = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+CHORDS = {"C": ["C3", "E3", "G3"], "F": ["F2", "A2", "C3"], "G": ["G2", "B2", "D3", "F3"], "Am": ["A2", "C3", "E3"],
+          "D": ["D3", "F#3", "A3"], "A": ["A2", "C#3", "E3", "G3"], "B": ["B2", "D#3", "F#3", "A3"], "Em": ["E3", "G3", "B3"],
+          "Gm": ["G2", "B2", "D3"], "Dm": ["D3", "F3", "A3"]}
 
 
 def hz(n):
     name, octv = n[:-1], int(n[-1])
-    semi = N[name[0]] + (1 if "#" in name else 0) - (1 if name.endswith("b") else 0)
-    return 440 * 2 ** ((semi + (octv - 4) * 12) / 12)
+    s = SEMI[name[0]] + name.count("#") - name[1:].count("b")
+    return 261.6256 * 2 ** ((s + (octv - 4) * 12) / 12)
 
 
-# (note, beats) melodies, all public domain
+# bpm, pickup beats before first chord, melody [(note|None, beats)], chords [(name, beats)]
 CAROLS = {
-    "jingle": (150, [("E5",1),("E5",1),("E5",2),("E5",1),("E5",1),("E5",2),("E5",1),("G5",1),("C5",1.5),("D5",.5),("E5",4),
-                     ("F5",1),("F5",1),("F5",1.5),("F5",.5),("F5",1),("E5",1),("E5",1),("E5",.5),("E5",.5),("E5",1),("D5",1),("D5",1),("E5",1),("D5",2),("G5",2)]),
-    "deck": (132, [("G5",1.5),("F5",.5),("E5",1),("D5",1),("C5",1),("D5",1),("E5",1),("C5",1),("D5",.5),("E5",.5),("F5",.5),("D5",.5),("E5",1.5),("D5",.5),("C5",1),("B4",1),("C5",3)]),
-    "wish": (138, [("D5",1),("G5",1),("G5",.5),("A5",.5),("G5",.5),("F#5",.5),("E5",1),("C5",1),("E5",1),("A5",1),("A5",.5),("B5",.5),("A5",.5),("G5",.5),("F#5",1),("D5",1),("D5",1),("B5",1),("B5",.5),("C6",.5),("B5",.5),("A5",.5),("G5",1),("E5",1)]),
-    "silent": (84, [("G4",1.5),("A4",.5),("G4",1),("E4",3),("G4",1.5),("A4",.5),("G4",1),("E4",3),("D5",2),("D5",1),("B4",3)]),
+    "jingle": (112, 0, [("E5",1),("E5",1),("E5",2),("E5",1),("E5",1),("E5",2),("E5",1),("G5",1),("C5",1.5),("D5",.5),("E5",4),
+                        ("F5",1),("F5",1),("F5",1.5),("F5",.5),("F5",1),("E5",1),("E5",1),("E5",.5),("E5",.5),("E5",1),("D5",1),("D5",1),("E5",1),("D5",2),("G5",2)],
+               [("C",4),("C",4),("C",4),("C",4),("F",4),("C",4),("G",4),("G",4)]),
+    "deck": (104, 0, [("G5",1.5),("F5",.5),("E5",1),("D5",1),("C5",1),("D5",1),("E5",1),("C5",1),("D5",.5),("E5",.5),("F5",.5),("D5",.5),("E5",1.5),("D5",.5),("C5",1),("B4",1),("C5",4)],
+             [("C",4),("F",2),("C",2),("G",2),("C",2),("G",2),("C",4)]),
+    "wish": (100, 1, [("D5",1),("G5",1),("G5",.5),("A5",.5),("G5",.5),("F#5",.5),("E5",1),("C5",1),("E5",1),("A5",1),("A5",.5),("B5",.5),("A5",.5),("G5",.5),("F#5",1),("D5",1),("D5",1),("B5",1),("B5",.5),("C6",.5),("B5",.5),("A5",.5),("G5",1),("E5",1),(None,1)],
+             [("G",3),("Em",3),("A",3),("D",3),("B",3),("Em",3)]),
+    "silent": (76, 0, [("G4",1.5),("A4",.5),("G4",1),("E4",3),("G4",1.5),("A4",.5),("G4",1),("E4",3),("D5",2),("D5",1),("B4",3),("C5",2),("C5",1),("G4",3)],
+               [("C",6),("C",6),("G",6),("C",6)]),
 }
 
 
-def tone(f, dur, vel=0.5):
-    t = np.arange(int(SR * (dur + 1.2))) / SR
-    env = np.exp(-t * 3.2)
-    s = (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 6)
-         + 0.15 * np.sin(2 * np.pi * 3.01 * f * t) * np.exp(-t * 9))
-    att = np.minimum(1, t / 0.004)
-    return s * env * att * vel
+def env_ad(n, a, d):
+    t = np.arange(n) / SR
+    return np.minimum(1, t / a) * np.exp(-t * d)
+
+
+def celesta(f, dur):
+    n = int(SR * (dur + 1.6)); t = np.arange(n) / SR
+    s = (np.sin(2*np.pi*f*t) + 0.28*np.sin(2*np.pi*2*f*t)*np.exp(-t*5) + 0.12*np.sin(2*np.pi*4.0*f*t)*np.exp(-t*9)
+         + 0.05*np.sin(2*np.pi*5.4*f*t)*np.exp(-t*14))
+    return s * env_ad(n, 0.003, 2.6) * 0.55
+
+
+def piano(f, dur):
+    n = int(SR * (dur + 1.0)); t = np.arange(n) / SR
+    s = sum((0.6 ** (k - 1)) * np.sin(2*np.pi*k*f*t*(1 + 0.0004*k)) * np.exp(-t*(1.2 + 0.8*k)) for k in range(1, 6))
+    rel = np.clip((dur + 0.25 - t) / 0.25, 0, 1)
+    return s * env_ad(n, 0.008, 0.9) * rel * 0.18
+
+
+def add(buf, x, at):
+    i = int(at * SR)
+    if i >= len(buf): return
+    seg = x[: len(buf) - i]
+    buf[i:i + len(seg)] += seg
+
+
+def reverb(x, secs=1.9, mix=0.28, seed=3):
+    rng = np.random.default_rng(seed)
+    n = int(SR * secs); t = np.arange(n) / SR
+    ir = rng.normal(0, 1, n) * np.exp(-t * 3.4)
+    ir[: int(SR * 0.012)] = 0
+    ir /= np.sqrt((ir ** 2).sum())
+    wet = np.fft.irfft(np.fft.rfft(x, len(x) + n) * np.fft.rfft(ir, len(x) + n))[: len(x)]
+    return x * (1 - mix) + wet * mix * 3
 
 
 def render(name, length=8.0):
-    bpm, mel = CAROLS[name]
-    beat = 60 / bpm
-    out = np.zeros(int(SR * (length + 2)))
-    pos = 0.3
-    while pos < length:
-        for n, b in mel:
-            if pos >= length:
-                break
-            x = tone(hz(n), b * beat)
-            i = int(pos * SR)
-            seg = x[: max(0, len(out) - i)]
-            out[i:i + len(seg)] += seg
-            # soft bass on downbeats
-            pos += b * beat
-        pos += beat
-    out = out[: int(SR * length)]
-    fade = np.minimum(1, (len(out) - np.arange(len(out))) / (SR * 0.8))
-    out = out * fade
-    out = out / (np.abs(out).max() + 1e-9) * 0.6
-    # light stereo room: short delays
-    l = out + 0.25 * np.roll(out, int(SR * 0.023))
-    r = out + 0.25 * np.roll(out, int(SR * 0.031))
-    st = np.stack([l, r], 1)
-    st = (st / np.abs(st).max() * 0.7 * 32767).astype(np.int16)
+    bpm, pickup, mel, chords = CAROLS[name]
+    b = 60 / bpm
+    buf = np.zeros(int(SR * (length + 3)))
+    start = 0.25
+    pos = start
+    while pos < length:  # melody
+        for nt, beats in mel:
+            if nt: add(buf, celesta(hz(nt), beats * b), pos)
+            pos += beats * b
+    pos = start + pickup * b
+    while pos < length:  # chords + bass
+        for ch, beats in chords:
+            notes = CHORDS[ch]
+            add(buf, piano(hz(notes[0]) / 2, beats * b) * 1.4, pos)          # bass
+            for j, nn in enumerate(notes):                                   # gentle roll
+                add(buf, piano(hz(nn), beats * b), pos + 0.02 * j)
+            if beats >= 3:                                                   # soft re-strike mid bar
+                for nn in notes[1:]:
+                    add(buf, piano(hz(nn), beats * b / 2) * 0.6, pos + beats * b / 2)
+            pos += beats * b
+    buf = reverb(buf)[: int(SR * length)]
+    fade = np.clip((len(buf) - np.arange(len(buf))) / (SR * 1.0), 0, 1)
+    buf = buf * fade
+    buf = buf / (np.abs(buf).max() + 1e-9)
+    l = buf + 0.18 * np.roll(buf, int(SR * 0.017)); r = buf + 0.18 * np.roll(buf, int(SR * 0.029))
+    st = np.stack([l, r], 1); st = st / np.abs(st).max() * 0.85
     fn = f"carol_{name}.wav"
     with wave.open(fn, "wb") as w:
-        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(st.tobytes())
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes())
     return fn
 
 
@@ -71,5 +107,5 @@ if __name__ == "__main__":
     for k in sys.argv[1:]:
         c = names[int(k[1:]) % len(names)]
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{k}.mp4", "-i", f"carol_{c}.wav",
-                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest",
-                        f"{k}_tt.mp4"], check=True)
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5",
+                        "-c:a", "aac", "-b:a", "192k", "-shortest", f"{k}_tt.mp4"], check=True)
