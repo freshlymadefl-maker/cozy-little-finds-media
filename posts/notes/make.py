@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1080, 1920
-FONT = "C:/Windows/Fonts/ShadowsIntoLightTwo_Regular.ttf"
+FONT = "C:/Windows/Fonts/DancingScript_Regular.ttf"
 INK = (28, 32, 44)
 
 NOTES = {
@@ -19,6 +19,7 @@ NOTES = {
  "n6": ["if i hide the boxes", "fast enough,", "did i even spend money?"],
  "n7": ["the elf hasn't moved", "since tuesday.", "neither have i."],
  "n8": ["gift for my husband:", "the thing he bought", "himself in november."],
+ "n9": ["dear santa,", "cash."],
 }
 
 
@@ -39,32 +40,31 @@ def paper(rng):
     return Image.fromarray(img.clip(0, 255).astype(np.uint8))
 
 
-def char_img(ch, font, rng):
+def char_img(ch, font, rng, rot=4):
     l, t, r, b = font.getbbox(ch)
     pad = 20
     im = Image.new("L", (max(r - l, 1) + pad * 2, (b - t) + pad * 2), 0)
     ImageDraw.Draw(im).text((pad - l, pad - t), ch, font=font, fill=255)
-    im = im.rotate(rng.uniform(-4, 4), resample=Image.BICUBIC, expand=True)
+    im = im.rotate(rng.uniform(-rot, rot), resample=Image.BICUBIC, expand=True)
     return im, t - pad
 
 
 def write_line(mask, text, x, y, size, tilt, rng):
-    """Draw one line letter by letter onto mask; returns x end."""
+    """Draw one line word by word (keeps script letters joined); returns x end."""
     cx = x
-    for ch in text:
-        f = ImageFont.truetype(FONT, int(size * rng.uniform(0.95, 1.05)))
-        adv = f.getlength(ch)
-        if ch != " ":
-            im, top = char_img(ch, f, rng)
-            yo = y + top + rng.uniform(-3, 3) + (cx - x) * math.tan(math.radians(tilt))
-            mask.paste(255, (int(cx - 20), int(yo)), im)
-        cx += adv * rng.uniform(0.97, 1.04)
-    return cx
+    words = text.split(" ")
+    for i, wd in enumerate(words):
+        f = ImageFont.truetype(FONT, int(size * rng.uniform(0.96, 1.04)))
+        im, top = char_img(wd, f, rng, rot=2.2)
+        yo = y + top + rng.uniform(-4, 4) + (cx - x) * math.tan(math.radians(tilt))
+        mask.paste(255, (int(cx - 20), int(yo)), im)
+        cx += f.getlength(wd) + f.getlength(" ") * rng.uniform(1.5, 1.8)
+    return cx - f.getlength(" ")
 
 
 def underline(mask, x0, x1, y, rng):
     d = ImageDraw.Draw(mask)
-    for stroke in range(2):
+    for stroke in range(1):
         pts = []
         n = 40
         yo = y + stroke * rng.uniform(5, 9)
@@ -75,18 +75,18 @@ def underline(mask, x0, x1, y, rng):
             py = yo + math.sin(t * math.pi * rng.uniform(0.8, 1.4)) * 3 - t * rng.uniform(4, 9) + rng.uniform(-0.8, 0.8)
             pts.append((px, py))
         for i in range(n):
-            w = 3.2 + 1.6 * math.sin(i / n * math.pi)
+            w = 3.0 + 1.4 * math.sin(i / n * math.pi)
             d.line([pts[i], pts[i + 1]], fill=255, width=int(round(w)), joint="curve")
 
 
 def render(key):
     rng = np.random.default_rng(sum(map(ord, key)) * 7919)
     lines = NOTES[key]
-    size = 92
+    size = 120
     # fit width
-    while max(ImageFont.truetype(FONT, size).getlength(s) for s in lines) > 820:
+    while max(ImageFont.truetype(FONT, size).getlength(s) for s in lines) > 760:
         size -= 2
-    lh = size * 1.32
+    lh = size * 1.25
     total = lh * len(lines)
     y = H * 0.40 - total / 2
     x_base = (W - max(ImageFont.truetype(FONT, size).getlength(s) for s in lines)) / 2
@@ -96,12 +96,12 @@ def render(key):
         tilt = rng.uniform(-1.6, 0.8)
         x = x_base + rng.uniform(-10, 12)
         end = write_line(mask, s, x, y, size, tilt, rng)
-        last = (x, end, y + size * 1.32 + (end - x) * math.tan(math.radians(tilt)))
+        last = (x, end, y + size * 1.18 + (end - x) * math.tan(math.radians(tilt)))
         y += lh * rng.uniform(0.97, 1.04)
     x, end, uy = last
     underline(mask, x - 6, x + (end - x) * 0.62, uy, rng)
     # ink: slight bleed + uneven pressure
-    mask = mask.filter(ImageFilter.GaussianBlur(0.9))
+    mask = mask.filter(ImageFilter.GaussianBlur(0.7))
     m = np.array(mask, np.float32) / 255
     press = rng.normal(0.9, 0.08, (H // 6, W // 6)).astype(np.float32)
     press = np.array(Image.fromarray((press * 200).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 200
