@@ -41,6 +41,14 @@ SETS = {
           ("nit4", "Blissy silk sleep mask", "Sleeping in, <i>professionally.</i>"),
           ("nit5", "Kindle Paperwhite", "Reading in bed <i>with the lights off.</i>"),
           ("nit6", "Rifle Paper Kindle case", "The Kindle deserves <i>a cute outfit too.</i>")]),
+ "beauty": dict(bg="#6e3b4e", carol="jingle", kicker="beauty drawer upgrades",
+   title="Beauty gifts that are <i>actually</i> worth it.", end="Her vanity is about to <i>level up.</i>",
+   items=[("bea1", "Rare Beauty Soft Pinch blush", "One dot. <i>Seriously, one.</i>"),
+          ("bea2", "Glow Recipe Dew Drops", "Glass skin <i>in a pink bottle.</i>"),
+          ("bea3", "Olaplex No. 3", "For hair that's been <i>through some things.</i>"),
+          ("bea4", "Tatcha Dewy Skin Cream", "The jar that makes the shelf <i>look rich.</i>"),
+          ("bea5", "Charlotte Tilbury Pillow Talk set", "The lip everyone <i>asks about.</i>"),
+          ("bea6", "Dyson Airwrap", "The hair tool on <i>every</i> wishlist.")]),
 }
 
 CSS = """*{margin:0;padding:0;box-sizing:border-box} body{width:1080px;height:1350px;overflow:hidden;font-family:Inter,sans-serif;position:relative}
