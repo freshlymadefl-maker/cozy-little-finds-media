@@ -37,6 +37,9 @@ NOTES = {
  "n24": ["it's not a package.", "it's a surprise", "for future me."],
  "n25": ["the most wonderful", "time of the year", "to check my bank", "account with", "one eye closed."],
  "n26": ["told myself i'd", "start shopping early.", "it's december 2nd."],
+ "n27": ["weekend plans:", "relax.", "what i actually did:", "cyber monday prep."],
+ "n28": ["dear santa,", "i've been good.", "most of the time.", "some of the time.", "i've been."],
+ "n29": ["him: what do you", "want for christmas?", "me: i sent you", "the list.", "in october."],
 }
 
 
