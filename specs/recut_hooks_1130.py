@@ -17,6 +17,12 @@ CFG = {
  'D2': dict(mode='still', fy=180, z=1.12),
  'D3': dict(mode='list', hook=0.0, cut=2.4, fy=480, z=1.10),
  'D4': dict(mode='list', hook=0.0, cut=2.3, fy=900, z=1.12),
+ 'E1': dict(mode='still', fy=340, z=1.12),
+ 'E2': dict(mode='list', hook=0.0, cut=2.3, fy=900, z=1.12),
+ 'F1': dict(mode='clip', speed=1.3, fy=330, z=1.12),
+ 'F2': dict(mode='list', hook=0.0, cut=2.4, fy=520, z=1.10),
+ 'G1': dict(mode='list', hook=0.0, cut=2.4, fy=520, z=1.10),
+ 'H1': dict(mode='clip', speed=1.6, fy=400, z=1.12),
  'D5': dict(mode='clip', speed=1.6, fy=300, z=1.12),
 }
 FPS=30
@@ -57,7 +63,7 @@ def build(k, src, out):
         e=f"if(lt(on/30,1.5),{e},1)"
         fc=f"[0:v]setpts=PTS/{sp},fps={FPS},{zp(e,c['fy'])},format=yuv420p[v]"
         maps=['-map','[v]']
-        if aud:
+        if False:
             fc+=f";[0:a]atempo={sp}[a]"; maps+=['-map','[a]','-c:a','aac','-b:a','128k']
         else: maps+=['-an']
         cmd=['ffmpeg','-y','-v','error','-i',src,'-filter_complex',fc,*maps,*enc,out]
