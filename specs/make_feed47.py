@@ -30,16 +30,16 @@ font-size:150px;line-height:.92;letter-spacing:-2px;text-transform:uppercase;tex
 .tag{{position:absolute;top:1440px;left:0;right:0;text-align:center;font-family:'Playfair Display';font-style:italic;
 color:#fff;font-size:50px;text-shadow:0 2px 10px rgba(0,0,0,.6)}}
 </style></head><body><div class="bg"></div><div class="t">{h}</div>
-<div class="tag">(all 4.4 stars and up)</div></body></html>"""
+<div class="tag">(all 4.3 stars and up)</div></body></html>"""
 
 
-ITEMS = [
-    ("warmer.jpg", "Rechargeable hand warmers. Car line, sidelines, <i>every</i> line."),
-    ("booklight.jpg", "A neck book light, so you can read while he sleeps. <i>160K reviews.</i>"),
-    ("candlelamp.jpg", "A candle warmer lamp. All the smell, <i>no flame.</i>"),
-    ("eyemask.jpg", "A cordless heated eye mask. <i>Ten quiet minutes,</i> minimum."),
-    ("steamers.jpg", "Shower steamers. A spa day in a <i>seven-minute</i> shower."),
-    ("neckwrap_c.jpg", "A weighted heated neck wrap. For the <i>tech neck</i> we all have."),
+ITEMS = [  # v2 (owner Nov 29: v1 items were ones she HAD seen 47 times) - checked live Nov 29
+    ("pageturner.jpg", "A remote that turns your Kindle pages. <i>Hands stay under the blanket.</i>"),        # B0CN6SSC17 4.4/7.4K
+    ("pageholder.jpg", "A walnut thumb page holder. One hand reads, <i>the other has coffee.</i>"),            # B07PGW7C8R 4.5/6.4K
+    ("elf.jpg", "Little ELF paper cutter. Straight wrapping lines, <i>zero scissors.</i>"),                    # B07V738J4Y 4.3/22.7K
+    ("toiletlight.jpg", "A motion-sensor toilet light. <i>Because nobody wants the big light at 2am.</i>"),  # B07L2Y84K3 4.6/14K
+    ("readerest.jpg", "A magnetic glasses holder. Readers stay on your shirt, <i>not lost on your head.</i>"),  # B00AWU1MUU 4.6/5.4K
+    ("sipcaddy.jpg", "A shower wine holder. <i>Self-care, technically.</i>"),                                   # B00MIINUXG 4.4/5.7K
 ]
 
 
