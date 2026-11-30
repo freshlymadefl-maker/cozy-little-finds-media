@@ -24,5 +24,6 @@ def reel(name, files, bg, carol):
 
 AMZ = ["amz-00-cover.png"] + [f"fb-{k}.png" for k in ["beats", "shark", "kindle", "bedsure", "revlon", "yeti", "laneige", "sdj"]] + ["amz-99-end.png"]
 SM = ["shopmy-grid.png"] + [f"sm-{i:02d}.png" for i in range(1, 10)] + ["sm-99-end.png"]
-reel("amz-reel", AMZ, (122, 31, 36), "jingle")
-reel("sm-reel", SM, (143, 167, 155), "wish")
+if __name__ == "__main__":
+    reel("amz-reel", AMZ, (122, 31, 36), "jingle")
+    reel("sm-reel", SM, (143, 167, 155), "wish")
