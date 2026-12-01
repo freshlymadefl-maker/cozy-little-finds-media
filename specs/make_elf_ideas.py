@@ -33,6 +33,18 @@ E = {  # name: (headline, tip, photo height px)
  "hoop": ("elf idea: the slam dunk", "hang them off the door hoop holding a sign", 1150),
  "flour": ("elf idea: flour snow angels", "flour on a tray + cookie cutters. easy cleanup. kind of.", 1200),
  "gum": ("elf idea: bubble gum contest", "two green balloons + a note: pro tip, do not swallow gum", 1200),
+ "sixseven": ("elf idea: the 6-7 elves", "paper numbers 6 + 7, hang them upside down. kids will lose it.", 1150),
+ "oranges": ("elf idea: orange faces", "draw faces on oranges + a note: eat fruit and veggies", 806),
+ "thinice": ("elf idea: thin ice", "flour snow in the sink + a tiny THIN ICE! sign", 1150),
+ "ziploc": ("elf idea: bagged with the cookie cutters", "a zip bag, cookie cutters + a dusting of flour", 1200),
+ "kiss": ("elf idea: the giant chocolate kiss", "wrap one elf in foil + scatter a few real ones", 1200),
+ "lucky": ("elf idea: cereal box cameo", "cut out the mascot&rsquo;s face so your elf peeks through", 1200),
+ "foosball": ("elf idea: dad joke night", "joke cards tied to the foosball table. welfy.", 1150),
+ "pringles": ("elf idea: the chip ring challenge", "a ring of stacked chips + a &ldquo;Here!&rdquo; note", 1150),
+ "bottle": ("elf idea: bottled elf", "slide them into an empty water bottle. no one knows how.", 1150),
+ "taco": ("elf idea: taco tuesday", "a tortilla with a face hole + a note: eat an extra taco for us", 1150),
+ "whipped": ("elf idea: whipped cream food coma", "an empty whipped cream can + jello cups. one elf down.", 1150),
+ "beyblade": ("elf idea: battle arena", "your kid&rsquo;s toy arena + one elf knocked out cold", 1150),
 }
 def shot(n, head, tip, h):
     top = 430 if h > 1000 else 620
