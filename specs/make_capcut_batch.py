@@ -22,7 +22,11 @@ def png(name, body):
                     "--virtual-time-budget=5000", f"--screenshot={p}", h.as_uri()], check=True, capture_output=True)
     h.unlink(); return p
 
-def top(name, txt, size=64, y=170):
+def top(name, txt, size=64, y=170, shade=False):
+    if shade:  # dark pill behind the words for light backgrounds
+        return png(name, f'<div style="position:absolute;top:{y}px;left:90px;right:90px;text-align:center;font-size:{size}px;line-height:1.45">'
+                   f'<span style="background:rgba(0,0,0,.78);color:#fff;font-family:Montserrat;font-weight:800;padding:8px 22px;border-radius:14px;'
+                   f'-webkit-box-decoration-break:clone;box-decoration-break:clone">{txt}</span></div>')
     return png(name, f'<div style="position:absolute;top:{y}px;left:120px;right:120px;text-align:center;font-size:{size}px;line-height:1.12;{STROKE}">{txt}</div>')
 
 def bg(img):  # 9:16 cover crop to a temp jpg
@@ -44,9 +48,9 @@ T = lambda i: ["-i", str(U / f"{i}-watermark.mov")]
 L = lambda p: ["-loop", "1", "-i", str(p)]
 KEYG = "chromakey=0x00F100:0.30:0.08"
 
-def keyed(key, tid, img, txt, dur, cover_t, extra_txt=None, kg=KEYG):
+def keyed(key, tid, img, txt, dur, cover_t, extra_txt=None, kg=KEYG, shade=False):
     """green-screen template over our background photo + top text (optionally a second text after time t)."""
-    ins = [T(tid), L(bg(img)), L(top(key, txt))]
+    ins = [T(tid), L(bg(img)), L(top(key, txt, shade=shade))]
     fc = f"[1:v]scale=1080:1920,setsar=1[b];[0:v]{CROP},fps=30,{kg}[k];[b][k]overlay=0:0:shortest=1[v];[v][2:v]overlay=0:0"
     if extra_txt:
         t, txt2 = extra_txt; ins.append(L(top(key + "2", txt2)))
@@ -89,7 +93,7 @@ def spongebob_bank():
     keyed("spongebob_bank", "27acc2a5", "m14655998.jpg", "finding a picture of my bank account from before Black Friday", 12.1, 6.0, kg="chromakey=0x00F100:0.13:0.03")
 @job
 def kid_cookies():
-    keyed("kid_cookies", "cd2b1020", "c965623.jpg", "me &ldquo;quality checking&rdquo; the kids&rsquo; advent calendar chocolate at 11pm", 18.2, 4.0, kg="chromakey=0x00F100:0.13:0.03")
+    keyed("kid_cookies", "cd2b1020", "c965623.jpg", "me &ldquo;quality checking&rdquo; the kids&rsquo; advent calendar chocolate at 11pm", 18.2, 4.0, kg="chromakey=0x00F100:0.13:0.03", shade=True)
 @job
 def coffee_hamm():
     ins = [T("0ca7ab83"), ["-i", str(SRC / "v_coffee.mp4")], L(top("coffee_hamm", "the first peppermint mocha of December hitting my bloodstream"))]
