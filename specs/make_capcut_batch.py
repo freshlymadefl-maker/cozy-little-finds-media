@@ -44,13 +44,13 @@ T = lambda i: ["-i", str(U / f"{i}-watermark.mov")]
 L = lambda p: ["-loop", "1", "-i", str(p)]
 KEYG = "chromakey=0x00F100:0.30:0.08"
 
-def keyed(key, tid, img, txt, dur, cover_t, extra_txt=None):
+def keyed(key, tid, img, txt, dur, cover_t, extra_txt=None, kg=KEYG):
     """green-screen template over our background photo + top text (optionally a second text after time t)."""
     ins = [T(tid), L(bg(img)), L(top(key, txt))]
-    fc = f"[1:v]scale=1080:1920,setsar=1[b];[0:v]{CROP},fps=30,{KEYG}[k];[b][k]overlay=0:0:shortest=1[v];[v][2:v]overlay=0:0"
+    fc = f"[1:v]scale=1080:1920,setsar=1[b];[0:v]{CROP},fps=30,{kg}[k];[b][k]overlay=0:0:shortest=1[v];[v][2:v]overlay=0:0"
     if extra_txt:
         t, txt2 = extra_txt; ins.append(L(top(key + "2", txt2)))
-        fc = (f"[1:v]scale=1080:1920,setsar=1[b];[0:v]{CROP},fps=30,{KEYG}[k];[b][k]overlay=0:0:shortest=1[v];"
+        fc = (f"[1:v]scale=1080:1920,setsar=1[b];[0:v]{CROP},fps=30,{kg}[k];[b][k]overlay=0:0:shortest=1[v];"
               f"[v][2:v]overlay=0:0:enable='lt(t,{t})'[v1];[v1][3:v]overlay=0:0:enable='gte(t,{t})'")
     run(key, ins, fc, dur, cover_t)
 
@@ -86,7 +86,7 @@ def rachel_decor():
     run("rachel_decor", ins, f"[0:v]{CROP},fps=30[v];[v][1:v]overlay=0:0", 5.5, 2.0)
 @job
 def spongebob_bank():
-    keyed("spongebob_bank", "27acc2a5", "cash.jpg", "finding a picture of my bank account from before Black Friday", 12.1, 6.0)
+    keyed("spongebob_bank", "27acc2a5", "m14655998.jpg", "finding a picture of my bank account from before Black Friday", 12.1, 6.0, kg="chromakey=0x00F100:0.13:0.03")
 @job
 def kid_cookies():
     keyed("kid_cookies", "cd2b1020", "cookies.jpg", "Dad trying the Christmas cookies the kids decorated", 18.2, 4.0)
