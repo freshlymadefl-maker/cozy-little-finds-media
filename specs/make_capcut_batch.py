@@ -75,7 +75,7 @@ def mitchell_panic():
     run("mitchell_panic", ins, f"[0:v]{CROP},fps=30[v];[v][1:v]overlay=0:0", 16.4, 3.0)
 @job
 def pratt_wrapping():
-    keyed("pratt_wrapping", "cf080fea", "wrap.jpg", "me wrapping presents at 1am with no tape left", 5.2, 2.0)
+    keyed("pratt_wrapping", "cf080fea", "g34932733.jpg", "me wrapping presents at 1am with no tape left", 5.2, 2.0)
 @job
 def rachel_decor():
     box = png("rachel_decor", '<div style="position:absolute;top:250px;left:40px;right:40px;height:350px;background:#fff;border-radius:26px;'
