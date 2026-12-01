@@ -78,10 +78,10 @@ def pratt_wrapping():
     keyed("pratt_wrapping", "cf080fea", "wrap.jpg", "me wrapping presents at 1am with no tape left", 5.2, 2.0)
 @job
 def rachel_decor():
-    box = png("rachel_decor", '<div style="position:absolute;top:270px;left:40px;right:40px;height:300px;background:#fff;border-radius:26px;'
+    box = png("rachel_decor", '<div style="position:absolute;top:250px;left:40px;right:40px;height:350px;background:#fff;border-radius:26px;'
               'display:flex;align-items:center;justify-content:center;text-align:center;color:#111;font-family:Montserrat;font-weight:700;'
-              'font-size:62px;line-height:1.2;padding:0 40px;box-sizing:border-box">'
-              'When someone says it&rsquo;s too early to decorate for Christmas&hellip;</div>')
+              'font-size:52px;line-height:1.2;padding:0 40px;box-sizing:border-box">'
+              'When my calendar has 2 cookie exchanges, a Secret Santa and the Christmas chorus concert&hellip; in one week</div>')
     ins = [T("99097eac"), L(box)]
     run("rachel_decor", ins, f"[0:v]{CROP},fps=30[v];[v][1:v]overlay=0:0", 5.5, 2.0)
 @job
