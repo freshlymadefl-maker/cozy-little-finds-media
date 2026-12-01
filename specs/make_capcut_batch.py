@@ -102,13 +102,16 @@ def coffee_hamm():
     run("coffee_hamm", ins, fc, 7.7, 6.0)
 @job
 def prada_trees():
-    clips = [("v_tree.mp4", 1), ("v_candles.mp4", 0), ("v_cocoa.mp4", 10), ("v_fire.mp4", 2), ("v_blanket.mp4", 1)]
-    seg = (12.1 - 3.6) / len(clips)
-    ins = [T("c90468b2")] + [["-ss", str(s), "-t", f"{seg:.3f}", "-i", str(SRC / f)] for f, s in clips] + [L(top("prada_trees", "when he asks why the house needs 4 Christmas trees"))]
-    parts = "".join(f"[{k+1}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,trim=0:{seg:.3f},setpts=PTS-STARTPTS[c{k}];" for k in range(len(clips)))
+    # owner Dec 1: after Miranda, every shot = a different decorated Christmas tree, cut on the template's beat
+    cuts = [3.6, 4.9, 5.8, 6.77, 7.9, 8.63, 9.53, 10.5, 12.1]
+    clips = [("t1.mp4", 1), ("t2.mp4", 3), ("t3.mp4", 1), ("t4.mp4", 1), ("t5.mp4", 2), ("u1.mp4", 1), ("u4.mp4", 1), ("t8.mp4", 2)]
+    segs = [cuts[k + 1] - cuts[k] for k in range(len(clips))]
+    ins = [T("c90468b2")] + [["-ss", str(s0), "-t", f"{d + 0.2:.3f}", "-i", str(SRC / f)] for (f, s0), d in zip(clips, segs)] + [L(top("prada_trees", "when he asks why the house needs 4 Christmas trees"))]
+    parts = "".join(f"[{k+1}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,trim=0:{d:.3f},setpts=PTS-STARTPTS[c{k}];" for k, d in enumerate(segs))
     fc = (f"[0:v]trim=0:3.6,setpts=PTS-STARTPTS,{CROP},fps=30[p];" + parts +
           "[p]" + "".join(f"[c{k}]" for k in range(len(clips))) + f"concat=n={len(clips)+1}:v=1:a=0[v];[v][{len(clips)+1}:v]overlay=0:0")
     run("prada_trees", ins, fc, 12.1, 2.0)
+
 @job
 def gallery_elves():
     pics = ["tape", "chandelier", "fridge", "spa", "snow", "golf", "bows", "planes", "gum", "hoop", "flour", "lucky", "taco", "sixseven"]
