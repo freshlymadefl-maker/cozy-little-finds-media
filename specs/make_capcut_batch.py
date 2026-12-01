@@ -59,7 +59,7 @@ def job(f): JOBS[f.__name__] = f; return f
 
 @job
 def cinderella():
-    keyed("cinderella", "4aa02c5a", "room.jpg", "me with $47 and an Amazon cart", 12.2, 11.0,
+    keyed("cinderella", "4aa02c5a", "presents.jpg", "me with $47 and an Amazon cart", 12.2, 11.0,
           (8.9, "my living room 3 days later"))
 @job
 def kevin_candle():
