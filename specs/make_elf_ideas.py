@@ -19,6 +19,20 @@ E = {  # name: (headline, tip, photo height px)
  "movie":  ("elf idea: movie night", "a cup of popcorn + reindeer dates in front of the TV", 1150),
  "date":   ("elf idea: dressed for date night", "tiny tie, suspenders + a plus-one", 1200),
  "surprise": ("elf idea: the Christmas morning surprise", "a note: Santa said we can stay one more day!", 1200),
+ "gbvillage": ("elf idea: gingerbread village heist", "frosting on the face + a bite missing from the roof", 1150),
+ "planes": ("elf idea: flying in on paper planes", "fold two planes + write North Pole Express on the wings", 1200),
+ "art": ("elf idea: art class", "a watercolor set + a &ldquo;masterpiece&rdquo; left out to dry", 1200),
+ "story": ("elf idea: story time", "a dish towel blanket + their favorite Christmas book", 1150),
+ "bows": ("elf idea: they wrapped themselves", "ribbon, gift bows + stickers stuck everywhere", 1150),
+ "tape": ("elf idea: the tape tree trap", "painter&rsquo;s tape in a tree shape. they got stuck.", 1150),
+ "santa": ("elf idea: drawing lessons with Santa", "sticky notes + a pen. terrible drawings on purpose.", 1150),
+ "chandelier": ("elf idea: snowball fight from the light fixture", "cotton balls on fishing line = falling snow", 1150),
+ "golf": ("elf idea: mini golf", "a straw club, paper putting green + a golf ball", 1150),
+ "tp": ("elf idea: toilet paper snowflakes", "cut snowflakes into the roll + leave the scissors out", 1150),
+ "gbhouse": ("elf idea: their own gingerbread house", "a tiny house with ELF piped on the side", 1150),
+ "hoop": ("elf idea: the slam dunk", "hang them off the door hoop holding a sign", 1150),
+ "flour": ("elf idea: flour snow angels", "flour on a tray + cookie cutters. easy cleanup. kind of.", 1200),
+ "gum": ("elf idea: bubble gum contest", "two green balloons + a note: pro tip, do not swallow gum", 1200),
 }
 def shot(n, head, tip, h):
     top = 430 if h > 1000 else 620
