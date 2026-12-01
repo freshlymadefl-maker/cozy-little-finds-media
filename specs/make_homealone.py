@@ -12,7 +12,7 @@ im.resize((1080, 1920)).save(OUT / "_card.jpg", quality=92)
 html = OUT / "_t.html"
 html.write_text("""<html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
 <style>html,body{margin:0;width:1080px;height:1920px;background:transparent}
-.t{position:absolute;top:170px;left:120px;right:120px;text-align:center;font-family:Montserrat;font-weight:800;font-size:64px;line-height:1.12;color:#fff;
+.t{position:absolute;top:280px;left:120px;right:120px;text-align:center;font-family:Montserrat;font-weight:800;font-size:64px;line-height:1.12;color:#fff;
 -webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 3px 12px rgba(0,0,0,.6)}</style></head>
 <body><div class="t">me checking the porch after &ldquo;just a few&rdquo; Amazon orders</div></body></html>""", encoding="utf-8")
 subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--default-background-color=00000000", "--window-size=1080,1920",

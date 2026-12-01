@@ -22,7 +22,7 @@ def png(name, body):
                     "--virtual-time-budget=5000", f"--screenshot={p}", h.as_uri()], check=True, capture_output=True)
     h.unlink(); return p
 
-def top(name, txt, size=64, y=170, shade=False):
+def top(name, txt, size=64, y=280, shade=False):  # Dec 1 owner: keep text clear of the IG top bar
     if shade:  # dark pill behind the words for light backgrounds
         return png(name, f'<div style="position:absolute;top:{y}px;left:90px;right:90px;text-align:center;font-size:{size}px;line-height:1.45">'
                    f'<span style="background:rgba(0,0,0,.78);color:#fff;font-family:Montserrat;font-weight:800;padding:8px 22px;border-radius:14px;'
@@ -73,8 +73,7 @@ def kevin_candle():
 @job
 def baby_boxes():
     keyed("baby_boxes", "d79af81b", "boxes.jpg", "me when all 14 packages show up the day he works from home", 5.3, 2.5)
-@job
-def mitchell_panic():
+def mitchell_panic():  # superseded by specs/make_mitchell_santa.py (Santa version) - not in JOBS
     ins = [T("e2b03a07"), L(top("mitchell_panic", "me realizing Christmas is in 24 days and I&rsquo;ve bought nothing"))]
     run("mitchell_panic", ins, f"[0:v]{CROP},fps=30[v];[v][1:v]overlay=0:0", 16.4, 3.0)
 @job
@@ -82,7 +81,7 @@ def pratt_wrapping():
     keyed("pratt_wrapping", "cf080fea", "g34932733.jpg", "me wrapping presents at 1am with no tape left", 5.2, 2.0)
 @job
 def rachel_decor():
-    box = png("rachel_decor", '<div style="position:absolute;top:250px;left:40px;right:40px;height:350px;background:#fff;border-radius:26px;'
+    box = png("rachel_decor", '<div style="position:absolute;top:290px;left:40px;right:40px;height:340px;background:#fff;border-radius:26px;'
               'display:flex;align-items:center;justify-content:center;text-align:center;color:#111;font-family:Montserrat;font-weight:700;'
               'font-size:52px;line-height:1.2;padding:0 40px;box-sizing:border-box">'
               'When my calendar has 2 cookie exchanges, a Secret Santa and the Christmas chorus concert&hellip; in one week</div>')

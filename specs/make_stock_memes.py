@@ -19,8 +19,8 @@ def text_png(key, txt):
     h = OUT / f"_{key}.html"
     h.write_text(f"""<html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
 <style>html,body{{margin:0;width:1080px;height:1920px;background:transparent}}
-.g{{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.35) 55%,rgba(0,0,0,0))}}
-.t{{position:absolute;top:150px;left:130px;right:130px;text-align:center;font-family:'Playfair Display';font-weight:500;font-size:70px;line-height:1.08;letter-spacing:-1.5px;color:#fff7e6;text-shadow:0 2px 14px rgba(0,0,0,.6)}}</style></head>
+.g{{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.35) 55%,rgba(0,0,0,0))}}
+.t{{position:absolute;top:280px;left:130px;right:130px;text-align:center;font-family:'Playfair Display';font-weight:500;font-size:70px;line-height:1.08;letter-spacing:-1.5px;color:#fff7e6;text-shadow:0 2px 14px rgba(0,0,0,.6)}}</style></head>
 <body><div class="g"></div><div class="t">{txt}</div></body></html>""", encoding="utf-8")
     p = OUT / f"_{key}.png"
     subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--default-background-color=00000000", "--window-size=1080,1920",

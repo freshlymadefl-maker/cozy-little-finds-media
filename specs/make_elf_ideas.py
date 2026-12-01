@@ -50,10 +50,11 @@ E = {  # name: (headline, funny line, photo height px). Dec 1 owner: funny line 
  "flour2": ("elf idea: follow the footprints", "left a trail. rookie mistake.", 1000),
 }
 def shot(n, head, tip, h):
-    top = 420 if h >= 1000 else 560
+    top = 520 if h >= 1000 else 620  # Dec 1 owner: text clear of IG top bar
+    h = 900 if h >= 1000 else h
     body = (f'<div class="bg" style="background-image:url({S(n + ".jpg")})"></div>'
             f'<img class="ph" src="{S(n + ".jpg")}" style="top:{top}px;height:{h}px">'
-            f'<div class="stack" style="top:{150 if h >= 1000 else 290}px;font-size:58px"><span class="tw" style="background:#fff;color:#111">{head}</span></div>'
+            f'<div class="stack" style="top:{260 if top == 520 else 340}px;font-size:58px"><span class="tw" style="background:#fff;color:#111">{head}</span></div>'
             f'<div class="stack" style="top:{top + h + 45}px;font-size:46px"><span class="tw" style="background:#9E2B32;color:#fff">{tip}</span></div>')
     f = OUT / f"_{n}.html"
     f.write_text(f'<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{body}</body></html>', encoding="utf-8")
