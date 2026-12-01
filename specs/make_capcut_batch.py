@@ -89,7 +89,7 @@ def spongebob_bank():
     keyed("spongebob_bank", "27acc2a5", "m14655998.jpg", "finding a picture of my bank account from before Black Friday", 12.1, 6.0, kg="chromakey=0x00F100:0.13:0.03")
 @job
 def kid_cookies():
-    keyed("kid_cookies", "cd2b1020", "cookies.jpg", "Dad trying the Christmas cookies the kids decorated", 18.2, 4.0)
+    keyed("kid_cookies", "cd2b1020", "c965623.jpg", "me &ldquo;quality checking&rdquo; the kids&rsquo; advent calendar chocolate at 11pm", 18.2, 4.0, kg="chromakey=0x00F100:0.13:0.03")
 @job
 def coffee_hamm():
     ins = [T("0ca7ab83"), ["-i", str(SRC / "v_coffee.mp4")], L(top("coffee_hamm", "the first peppermint mocha of December hitting my bloodstream"))]
