@@ -37,9 +37,11 @@ SETS = {
 }
 
 
-def png(path, tags=None, lines=None, y=300, foot=None, size=54):
+def png(path, tags=None, lines=None, y=340, foot=None, size=54):
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = ImageFont.truetype(COUR, size)
-    if tags: d.text((40, 70), tags, font=ImageFont.truetype(SEG, 34), fill="white", stroke_width=3, stroke_fill="black")
+    if tags:  # below IG's story header (progress bar + name cover the top ~200px on screenshots)
+        g = ImageFont.truetype(SEG, 40); w = d.textlength(tags, font=g) + 36; x = (1080 - w) / 2
+        d.rectangle([x, 225, x + w, 287], fill="white"); d.text((x + 18, 230), tags, font=g, fill="black")
     for i, l in enumerate(lines or []):
         w = d.textlength(l, font=f) + 40; x = (1080 - w) / 2; yy = y + i * (size + 26)
         d.rectangle([x, yy, x + w, yy + size + 16], fill="white"); d.text((x + 20, yy + 7), l, font=f, fill="black")
