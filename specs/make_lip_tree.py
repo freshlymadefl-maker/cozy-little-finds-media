@@ -49,25 +49,34 @@ def textlayer():
 TAGS = "#TargetPartner #ClubTarget #TargetFave" if TARGET else ""
 (OUT / "_t.html").write_text('<html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" rel="stylesheet">'
     '<style>html,body{margin:0;width:1080px;height:1920px;background:transparent}'
-    '.t{position:absolute;top:1030px;left:20px;right:20px;text-align:center;font-family:Montserrat;font-weight:800;font-size:52px;color:#fff;'
-    'text-shadow:0 3px 14px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.5)}'
+    '.t{position:absolute;top:1010px;left:130px;right:130px;text-align:center}.t span{display:inline-block;background:#fff;color:#4a1e24;font-family:Montserrat;font-weight:800;'
+    'font-size:50px;line-height:1.2;padding:18px 34px;border-radius:26px;box-shadow:0 8px 26px rgba(0,0,0,.18)}'
     '.h{position:absolute;top:330px;left:0;right:0;text-align:center}.h span{font-family:Montserrat;font-weight:600;font-size:34px;color:#fff;'
     'background:rgba(40,20,20,.55);padding:10px 26px;border-radius:30px;letter-spacing:.5px}</style></head><body>'
-    '<div class="t">just a girl and her christmas tree 🎄</div>' + (f'<div class="h"><span>{TAGS}</span></div>' if TAGS else '') + '</body></html>', encoding="utf-8")
+    '<div class="t"><span>just a girl and<br>her christmas tree 🎄</span></div>' + (f'<div class="h"><span>{TAGS}</span></div>' if TAGS else '') + '</body></html>', encoding="utf-8")
 textlayer(); TXT = Image.open(OUT / "_t.png").convert("RGBA")
+TAGL = Image.new('RGBA', TXT.size); TAGL.alpha_composite(TXT.crop((0, 0, 1080, 600)), (0, 0))
+TXTL = Image.new('RGBA', TXT.size); TXTL.alpha_composite(TXT.crop((0, 600, 1080, 1920)), (0, 600))
 DUR = 11.0 if TARGET else 8.0
 p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                       "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(OUT / ("lip-tree-target.mp4" if TARGET else "lip-tree.mp4"))], stdin=subprocess.PIPE)
-for f in range(int(DUR * FPS)):  # whole tree on screen, each sticker gently wiggles (+-2.5 deg, tiny bob), text in front
+START, STEP, POP = 0.3, 0.3, 0.32
+def ease(t): t = min(max(t, 0), 1); return 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2   # zoom-in with a little overshoot
+DONE = START + len(STK) * STEP + POP
+for f in range(int(DUR * FPS)):  # owner Dec 2: each sticker zooms in one by one until the tree is built, then text
     t = f / FPS; fr = bg.copy()
     for i, (st, x, y) in enumerate(STK):
-        ph = i * 0.9
-        ang = 2.5 * math.sin(2 * math.pi * 0.9 * t + ph); dy = 4 * math.sin(2 * math.pi * 0.9 * t + ph + 1.2)
-        im = st.rotate(ang, resample=Image.BICUBIC, expand=True)
-        fr.alpha_composite(im, (int(x - im.width / 2), int(y + dy - im.height / 2)))
-    fr.alpha_composite(TXT)
+        k = (t - START - i * STEP) / POP
+        if k <= 0: continue
+        sc = ease(k) if k < 1 else 1.0
+        im = st if sc == 1.0 else st.resize((max(1, int(st.width * sc)), max(1, int(st.height * sc))), Image.BILINEAR)
+        fr.alpha_composite(im, (int(x - im.width / 2), int(y - im.height / 2)))
+    if TAGS:  # hashtags must be on screen from the start (Club Target rule)
+        fr.alpha_composite(TAGL)
+    if t > DONE:
+        al = min(1, (t - DONE) / 0.35); tl = TXTL.copy(); tl.putalpha(tl.split()[3].point(lambda v: int(v * al))); fr.alpha_composite(tl)
     p.stdin.write(fr.convert("RGB").tobytes())
-    if f == 0: fr.convert("RGB").save(OUT / ("lip-tree-target_cover.jpg" if TARGET else "lip-tree_cover.jpg"), quality=90)
+    if f == int(DUR * FPS) - 1: fr.convert("RGB").save(OUT / ("lip-tree-target_cover.jpg" if TARGET else "lip-tree_cover.jpg"), quality=90)
 p.stdin.close(); p.wait()
 for q in OUT.glob("_*"): q.unlink()
 print("done")
