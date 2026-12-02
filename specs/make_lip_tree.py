@@ -24,7 +24,6 @@ LAYOUT = [
  ("kop_birthdaysuit", 270, -30, 365, 950), ("lgb_berry", 200, 0, 540, 935), ("kop_beachypeach", 270, 30, 715, 950),
  ("sf_brown-sugar", 320, -32, 280, 1170), ("lgb_gummybear", 210, 0, 540, 1160), ("sf_vanilla", 320, 32, 800, 1170),
  ("lsm_berry", 230, -6, 245, 1415), ("lsm_strawberryshortcake", 220, 0, 540, 1410), ("lsm_vanilla", 230, 6, 835, 1415),
- ("kop_sheerblush", 170, 0, 540, 1625),
 ]
 def star(size=150):
     im = Image.new("RGBA", (size + 40, size + 40)); d = ImageDraw.Draw(im); c = (size + 40) / 2
@@ -39,26 +38,28 @@ def textlayer():
     subprocess.run([r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", "--headless=new", "--disable-gpu", "--hide-scrollbars",
                     "--default-background-color=00000000", "--window-size=1080,1920", "--virtual-time-budget=5000", f"--screenshot={OUT/'_t.png'}",
                     (OUT / "_t.html").as_uri()], check=True, capture_output=True)
-(OUT / "_t.html").write_text('<html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">'
-    '<style>html,body{margin:0;width:1080px;height:1920px;background:transparent}.t{position:absolute;top:300px;left:40px;right:40px;text-align:center;'
-    'font-family:Montserrat;font-weight:700;font-size:52px;color:#5a2a2e}</style></head><body><div class="t">just a girl and her christmas tree 🎄</div></body></html>', encoding="utf-8")
+TAGS = "#TargetPartner #ClubTarget"   # Target version; set to "" for non-Target
+(OUT / "_t.html").write_text('<html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" rel="stylesheet">'
+    '<style>html,body{margin:0;width:1080px;height:1920px;background:transparent}'
+    '.t{position:absolute;top:1030px;left:20px;right:20px;text-align:center;font-family:Montserrat;font-weight:800;font-size:52px;color:#fff;'
+    'text-shadow:0 3px 14px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.5)}'
+    '.h{position:absolute;top:330px;left:0;right:0;text-align:center}.h span{font-family:Montserrat;font-weight:600;font-size:34px;color:#fff;'
+    'background:rgba(40,20,20,.55);padding:10px 26px;border-radius:30px;letter-spacing:.5px}</style></head><body>'
+    '<div class="t">just a girl and her christmas tree 🎄</div>' + (f'<div class="h"><span>{TAGS}</span></div>' if TAGS else '') + '</body></html>', encoding="utf-8")
 textlayer(); TXT = Image.open(OUT / "_t.png").convert("RGBA")
-DUR = 9.0; START = 0.4; STEP = 0.32; POP = 0.28
-def ease(t): t = min(max(t, 0), 1); return 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2  # overshoot pop
+DUR = 8.0
 p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                       "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(OUT / "lip-tree.mp4")], stdin=subprocess.PIPE)
-for f in range(int(DUR * FPS)):
+for f in range(int(DUR * FPS)):  # whole tree on screen, each sticker gently wiggles (+-2.5 deg, tiny bob), text in front
     t = f / FPS; fr = bg.copy()
     for i, (st, x, y) in enumerate(STK):
-        k = (t - START - i * STEP) / POP
-        if k <= 0: continue
-        sc = ease(k) if k < 1 else 1.0
-        im = st if sc == 1.0 else st.resize((max(1, int(st.width * sc)), max(1, int(st.height * sc))), Image.BILINEAR)
-        fr.alpha_composite(im, (int(x - im.width / 2), int(y - im.height / 2)))
-    if t > START + len(STK) * STEP + 0.2:
-        a = min(1, (t - (START + len(STK) * STEP + 0.2)) / 0.4); tl = TXT.copy(); tl.putalpha(tl.split()[3].point(lambda v: int(v * a))); fr.alpha_composite(tl)
+        ph = i * 0.9
+        ang = 2.5 * math.sin(2 * math.pi * 0.9 * t + ph); dy = 4 * math.sin(2 * math.pi * 0.9 * t + ph + 1.2)
+        im = st.rotate(ang, resample=Image.BICUBIC, expand=True)
+        fr.alpha_composite(im, (int(x - im.width / 2), int(y + dy - im.height / 2)))
+    fr.alpha_composite(TXT)
     p.stdin.write(fr.convert("RGB").tobytes())
-    if f == int(DUR * FPS) - 1: fr.convert("RGB").save(OUT / "lip-tree_cover.jpg", quality=90)
+    if f == 0: fr.convert("RGB").save(OUT / "lip-tree_cover.jpg", quality=90)
 p.stdin.close(); p.wait()
 for q in OUT.glob("_*"): q.unlink()
 print("done")
