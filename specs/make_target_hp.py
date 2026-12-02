@@ -84,7 +84,7 @@ def main(seq=None, end=None, name="hp-reel"):
     for i, (kind, src, st, du, sp, lines, it) in enumerate(seq):
         raw = TMP / f"r{i}.mp4"
         d = clip_seg(src, st, du, sp, raw) if kind == "clip" else img_seg(src, du, raw)
-        ov = text_png(TMP / f"t{i}.png", lines, it, y=(1180 if kind == "clip" else 1340), size=(80 if kind == "clip" else 64))
+        ov = text_png(TMP / f"t{i}.png", lines, it, y=(300 if kind == "clip" else 1340), size=(80 if kind == "clip" else 64))
         seg = TMP / f"s{i}.mp4"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-loop", "1", "-i", str(ov), "-filter_complex",
                         f"[1]format=rgba,fade=t=in:st=0.15:d=0.5:alpha=1[o];[0][o]overlay=0:0:shortest=1,format=yuv420p",
