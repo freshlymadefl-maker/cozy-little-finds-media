@@ -34,6 +34,15 @@ SETS = {
     "hl-meyers": dict(tags="#TargetPartner #ClubTarget", foot="tap 'Shop Target Deals' in my bio", dur=11.0,
         hook=["my house smells like", "the holidays thanks to", "this Target find"],
         clips=[("mrs-meyers-clementine", 1.0, "Mrs. Meyer's Clementine")]),
+    "mem-reel": dict(tags="#TargetPartner #ClubTarget #TargetHolidayMemories", foot="Comment BULLSEYE for the links",
+        hook=["our Christmas morning", "tradition: lattes", "before presents"],
+        clips=[("nespresso-vertuo-pop", 0.5, "Nespresso Vertuo Pop"), ("nespresso-vertuo-pop", 13.0, "one button, done"),
+               ("torani-sf-french-vanilla", 0.5, "Torani SF French Vanilla $4.99"), ("torani-sf-french-vanilla", 5.5, "coffee shop latte, at home")],
+        end=["then we open", "presents. house rules."]),
+    "mem-story": dict(tags="#TargetPartner #ClubTarget #TargetHolidayMemories", foot="tap 'Shop Target Deals' in my bio",
+        hook=["cookie baking night", "is our tradition"],
+        clips=[("joseph-twist-whisk", 14.5, "Joseph Joseph Twist Whisk $11"), ("joseph-twist-whisk", 19.0, "balloon or flat whisk"),
+               ("joseph-twist-whisk", 26.0, "folds flat for the drawer")]),
 }
 
 
