@@ -29,6 +29,15 @@ SEQ = [
     ("clip", "IMG_0678", 0.0, 3.1, 0.75, ["all from Target's", "Harry Potter collection"], True),
 ]
 END = ["Comment BULLSEYE", "for every link"]
+# book-only version (owner Dec 2: "a similar version of just the book to post mid December")
+SEQ_BOOK = [
+    ("clip", "IMG_0675", 0.0, 3.5, 0.8, ["the coziest book", "to read in December"], True),
+    ("clip", "IMG_0676", 0.3, 3.6, 0.9, ["Christmas at Hogwarts", "the illustrated edition"], False),
+    ("clip", "IMG_0676", 4.4, 6.4, 1.0, ["every page feels like", "the Great Hall at Christmas"], True),
+    ("clip", "IMG_0677", 0.0, 3.2, 0.8, ["the Weasley sweaters", "get me every time"], True),
+    ("clip", "IMG_0678", 0.0, 3.1, 0.75, ["find it at Target", "it makes the prettiest gift"], True),
+]
+END_BOOK = ["Comment BULLSEYE", "for the link"]
 
 
 def text_png(path, lines, italic=False, y=None, size=78, tags=True, sub=None):
@@ -69,9 +78,10 @@ def img_seg(name, du, out):
     return du
 
 
-def main():
+def main(seq=None, end=None, name="hp-reel"):
+    seq = seq or SEQ; end = end or END
     TMP.mkdir(exist_ok=True); segs = []
-    for i, (kind, src, st, du, sp, lines, it) in enumerate(SEQ):
+    for i, (kind, src, st, du, sp, lines, it) in enumerate(seq):
         raw = TMP / f"r{i}.mp4"
         d = clip_seg(src, st, du, sp, raw) if kind == "clip" else img_seg(src, du, raw)
         ov = text_png(TMP / f"t{i}.png", lines, it, y=(1180 if kind == "clip" else 1340), size=(80 if kind == "clip" else 64))
@@ -84,7 +94,7 @@ def main():
     last = TMP / "last.png"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.1", "-i", str(segs[-1][0]), "-frames:v", "1", str(last)], check=True)
     bgi = ImageEnhance.Brightness(Image.open(last).convert("RGB").filter(ImageFilter.GaussianBlur(18))).enhance(0.6)
-    endov = text_png(TMP / "end_t.png", END, True, y=760, size=86, tags=True)
+    endov = text_png(TMP / "end_t.png", end, True, y=760, size=86, tags=True)
     sub = Image.open(endov); bgi = bgi.convert("RGBA"); bgi.alpha_composite(sub)
     d = ImageDraw.Draw(bgi); f = ImageFont.truetype(SERIF, 46); s = "or tap 'Shop Target Deals' in my bio"
     d.text(((1080 - d.textlength(s, font=f)) / 2, 1010), s, font=f, fill=(255, 246, 228))
@@ -98,7 +108,7 @@ def main():
     for i in range(1, len(segs)):
         off = t - XF; lab = f"[x{i}]"
         chain += f"{prev}[{i}]xfade=transition=fade:duration={XF}:offset={off:.3f}{lab};"; prev = lab; t = off + segs[i][1]
-    out = OUT / "hp-reel.mp4"
+    out = OUT / f"{name}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", chain.rstrip(";"), "-map", prev, "-c:v", "libx264", "-crf", "19",
                     "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
     for p in TMP.iterdir(): p.unlink()
@@ -106,4 +116,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["book"]: main(SEQ_BOOK, END_BOOK, "hp-book-reel")
+    else: main()
