@@ -48,10 +48,10 @@ T = lambda i: ["-i", str(U / f"{i}-watermark.mov")]
 L = lambda p: ["-loop", "1", "-i", str(p)]
 KEYG = "chromakey=0x00F100:0.30:0.08"
 
-def keyed(key, tid, img, txt, dur, cover_t, extra_txt=None, kg=KEYG, shade=False):
+def keyed(key, tid, img, txt, dur, cover_t, extra_txt=None, kg=KEYG, shade=False, pre=""):
     """green-screen template over our background photo + top text (optionally a second text after time t)."""
     ins = [T(tid), L(bg(img)), L(top(key, txt, shade=shade))]
-    fc = f"[1:v]scale=1080:1920,setsar=1[b];[0:v]{CROP},fps=30,{kg}[k];[b][k]overlay=0:0:shortest=1[v];[v][2:v]overlay=0:0"
+    fc = f"[1:v]scale=1080:1920,setsar=1[b];[0:v]{pre}{CROP},fps=30,{kg}[k];[b][k]overlay=0:0:shortest=1[v];[v][2:v]overlay=0:0"
     if extra_txt:
         t, txt2 = extra_txt; ins.append(L(top(key + "2", txt2)))
         fc = (f"[1:v]scale=1080:1920,setsar=1[b];[0:v]{CROP},fps=30,{kg}[k];[b][k]overlay=0:0:shortest=1[v];"
@@ -122,6 +122,33 @@ def gallery_elves():
     fc = (f"[1:v]scale=1080:1920,setsar=1,fps=30,trim=0:4.67,setpts=PTS-STARTPTS[i];" + parts +
           "[i]" + "".join(f"[e{k}]" for k in range(len(pics))) + f"concat=n={len(pics)+1}:v=1:a=0")
     run("gallery_elves", ins, fc, 14.1, 6.0)
+
+
+# ---- batch 2 (Dec 2): six green-screen templates from the owner; jokes for moms 25-50 ----
+@job
+def dance_done():
+    keyed("dance_done", "1fc89624", "b_presents2.jpg", "me after finishing ALL my Christmas shopping before December 10th", 12.5, 3.0,
+          kg="chromakey=0x38F800:0.16:0.04", shade=True)
+@job
+def strut_cookies():
+    keyed("strut_cookies", "a19132b5", "cookies.jpg", "me walking into the cookie exchange with store-bought cookies on a cute plate", 9.7, 5.0,
+          kg="chromakey=0x00F800:0.16:0.04", shade=True)
+@job
+def rudd_santa():
+    keyed("rudd_santa", "9aa7ecad", "b_santaletter.jpg", "my kid on December 23rd: &ldquo;I want something different from Santa now&rdquo;", 9.6, 2.0,
+          kg="chromakey=0xC8F058:0.10:0.03", shade=True)
+@job
+def hart_presents():
+    keyed("hart_presents", "7be8e3f4", "b_presents.jpg", "me telling the kids not to shake the presents for the 47th time today", 18.0, 1.0,
+          kg="chromakey=0x00F000:0.16:0.04", shade=True)
+@job
+def never_host():
+    keyed("never_host", "6ff23ffe", "b_dishes.jpg", "me after saying &ldquo;sure, we&rsquo;ll host Christmas this year&rdquo;", 6.9, 2.0,
+          kg="chromakey=0x10F800:0.16:0.04", shade=True, pre="drawbox=x=0:y=40:w=iw:h=240:color=0x10F800:t=fill,")
+@job
+def in_or_out():
+    keyed("in_or_out", "50e1a1a4", "b_cupcakes.jpg", "the room mom asking if I&rsquo;m in for the class Christmas party", 12.3, 5.0,
+          kg="chromakey=0x00F000:0.16:0.04", shade=True)
 
 if __name__ == "__main__":
     for n, f in JOBS.items():
