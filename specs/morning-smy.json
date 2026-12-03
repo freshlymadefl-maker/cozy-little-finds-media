@@ -1,0 +1,102 @@
+[
+{
+"name": "mfs-12-05",
+"type": "product",
+"n": "☕",
+"img": "src/smy/hom5.jpg",
+"fit": "contain",
+"eyebrow": "MORNING FIND · SMEG",
+"label": "The kettle",
+"line": "Counter jewelry. *Also boils water.*"
+},
+{
+"name": "mfs-12-07",
+"type": "product",
+"n": "☕",
+"img": "src/smy/mom5.jpg",
+"fit": "contain",
+"eyebrow": "MORNING FIND · WOLF",
+"label": "The jewelry case",
+"line": "Finally, the necklaces *stop tangling.*"
+},
+{
+"name": "mfs-12-08",
+"type": "product",
+"n": "☕",
+"img": "src/smy/bea1.jpg",
+"fit": "contain",
+"eyebrow": "MORNING FIND · RARE BEAUTY",
+"label": "The blush",
+"line": "One dot. *Seriously, one.*"
+},
+{
+"name": "mfs-12-09",
+"type": "product",
+"n": "☕",
+"img": "src/smy/hos3.jpg",
+"fit": "contain",
+"eyebrow": "MORNING FIND · MARBLE",
+"label": "The cheese board",
+"line": "For the cheese you will *both* eat."
+},
+{
+"name": "mfs-12-10",
+"type": "product",
+"n": "☕",
+"img": "src/smy/hom1.jpg",
+"fit": "contain",
+"eyebrow": "MORNING FIND · LE CREUSET",
+"label": "The dutch oven",
+"line": "Soup season, *but make it heirloom.*"
+},
+{
+"name": "mfs-12-14",
+"type": "product",
+"n": "☕",
+"img": "src/smy/bea5.jpg",
+"fit": "contain",
+"eyebrow": "MORNING FIND · CHARLOTTE TILBURY",
+"label": "The lip set",
+"line": "The lip everyone *asks about.*"
+},
+{
+"name": "mfs-12-15",
+"type": "product",
+"n": "☕",
+"img": "src/smy/bea4_w.jpg",
+"fit": "contain",
+"eyebrow": "MORNING FIND · TATCHA",
+"label": "The cream",
+"line": "The jar that makes the shelf *look rich.*"
+},
+{
+"name": "mfs-12-18",
+"type": "product",
+"n": "☕",
+"img": "src/smy/hos4.jpg",
+"fit": "contain",
+"eyebrow": "MORNING FIND · BRIGHTLAND",
+"label": "The olive oil",
+"line": "Hostess gift, *upgraded.*"
+},
+{
+"name": "mfs-12-19",
+"type": "product",
+"n": "☕",
+"img": "src/smy/bea6.jpg",
+"fit": "contain",
+"eyebrow": "MORNING FIND · DYSON",
+"label": "The Airwrap",
+"line": "The hair tool on *every* wishlist."
+},
+{
+"name": "mfs-12-20",
+"type": "product",
+"n": "☕",
+"img": "src/smy/bea2.jpg",
+"fit": "contain",
+"eyebrow": "MORNING FIND · GLOW RECIPE",
+"label": "The serum",
+"line": "Glass skin *in a pink bottle.*"
+}
+]
