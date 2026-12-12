@@ -27,6 +27,12 @@ def box_text(lines, y, font=TW, fill=(255, 255, 255, 245), color=(20, 20, 20), t
 
 def seg(src, ss, dur, name, speed=1.0):
     out = TMP / f"{name}.mp4"
+    if src.endswith(".jpg"):  # still image end card: cream background + slow zoom
+        n = int(dur * 30)
+        vf = (f"scale=1080:1920,zoompan=z='1+0.0004*on':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s=1080x1920:fps=30,setsar=1")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(RAW / src), "-vf", vf, "-frames:v", str(n), "-an",
+                        "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(out)], check=True)
+        return out
     vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{GRADE},setpts=PTS/{speed},fps=30"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", str(dur * speed), "-i", str(RAW / src),
                     "-vf", vf, "-an", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(out)], check=True)
@@ -65,8 +71,22 @@ JOBS = {
              ("IMG_0075.MOV", 22.0, 1.4), ("IMG_0075.MOV", 39.0, 2.2)],
             [(box_text(["Banned from lighting", "candles. Found a loophole."], 300), 0, 4.6),
              (box_text(["It has a timer.", "Because I will forget."], 300), 5.6, 9.8)]),
+ # owner's old H&H 11.83oz Salt diffuser (discontinued) -> end card = current 8.45oz ribbed Salt (TCIN 93551161, $19.99)
+ "diffuser-target": ([("IMG_0076.MOV", 0.3, 1.6), ("IMG_0076.MOV", 3.0, 1.5), ("IMG_0076.MOV", 6.2, 1.5),
+                      ("IMG_0076.MOV", 12.0, 1.4), ("IMG_0076.MOV", 18.6, 1.8), ("hh/endcard.jpg", 0, 3.6)],
+                     [(box_text(["POV: they ask what candle", "you're burning.", "It's not a candle."], 300, tags=T), 0, 7.7)]),
 }
 
+def endcard():
+    """Cream card: product photo + text baked in (overlay after a still segment didn't render)."""
+    c = Image.new("RGB", (1080, 1920), (241, 235, 225))
+    ph = Image.open(RAW / "hh/fb6bc444-a907-41a4-95a7-952dc0d9c2ac.jpg").convert("RGB").resize((1080, 1080))
+    c.paste(ph, (0, 520))
+    c = c.convert("RGBA"); c.alpha_composite(box_text(["Same Salt scent, new bottle", "Hearth & Hand diffuser", "$19.99 at Target"], 300, tags=T))
+    c.convert("RGB").save(RAW / "hh/endcard.jpg", quality=95)
+
+
 if __name__ == "__main__":
+    endcard()
     for n in (sys.argv[1:] or JOBS):
         build(n, *JOBS[n])
