@@ -26,6 +26,15 @@ JOBS = {
                      (m.box_text(["2. Water she will finish"], 1180), 3.4, 6.8),
                      (m.box_text(["3. 100-hour deodorant.", "Respectfully."], 1180), 6.8, 10.2)]),
 }
+OTG = JOBS["onthego-target"][1]
+JOBS["onthego-plain"] = (LIGHT, OTG, [(m.box_text(["3 things for the friend", "who never sits down"], 300), 0, 10.2)] + JOBS["onthego-target"][2][1:])
+JOBS["elf-primer-target"] = (COOL, [(H, 75.8, 3.0), (H, 171.0, 1.8)],
+    [(m.box_text(["Pores? Never met her."], 300, tags=T), 0, 3.0),
+     (m.box_text(["e.l.f. Liquid Poreless", "Putty Primer", "$11 at Target"], 300, tags=T), 3.0, 4.8)])
+JOBS["nyx-plump-target"] = (COOL, [(H, 54.6, 3.0), (H, 171.0, 1.8)],
+    [(m.box_text(["A lip plumper that tingles", "just enough to feel", "like it's working."], 300, tags=T), 0, 3.0),
+     (m.box_text(["NYX Duck Plump gloss", "$12.99 at Target"], 300, tags=T), 3.0, 4.8)])
+
 if __name__ == "__main__":
     for n in sys.argv[1:] or JOBS:
         g, segs, ovs = JOBS[n]; m.GRADE = g; m.build(n, segs, ovs)
