@@ -154,7 +154,7 @@ m.card, m.seg, m.timeline = card, seg, timeline
 src = pathlib.Path(m.__file__).read_text(encoding="utf-8")
 exec(src[src.index('B = "#TargetPartner'):src.index('if __name__')], m.__dict__)
 J = dict(m.JOBS)
-J["pasta-reel"] = timeline(["Pasta night,"], [
+J["pasta-reel"] = timeline(["Fancy pasta night.", "Zero effort. Shh."], [
     ("IMG_0197.MOV", ["Sauz Brown Butter", "Alfredo  $7.99"], {"speed": 0.35}),
     ("IMG_0197.MOV", ["Boil pasta. Pour."], {"speed": 0.3, "z": 0.1, "crop": (100, 300, 880, 1564)})],
     m.B, seg_dur=3.4, end=("IMG_0197.MOV", ["Accept compliments", "like you made it."], {"speed": 0.3, "z": 0.12}))
