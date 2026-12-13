@@ -34,7 +34,7 @@ def card(hook, label=None, tags=None, label_y=1290):
     return im
 
 
-def seg(src, dur, name, speed=0.5, z=0.07, crop=None, upto=None):
+def seg(src, dur, name, speed=0.5, z=0.07, crop=None, upto=None, ss=0):
     """Live clip slowed (speed<1), last frame held, gentle push-in over the whole segment. crop=(x,y,w,h) on the 1080x1920 frame."""
     out = TMP / f"{name}.mp4"; n = int(dur * 30)
     pre = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
@@ -49,7 +49,7 @@ def seg(src, dur, name, speed=0.5, z=0.07, crop=None, upto=None):
         cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(jpg), "-vf", vf, "-frames:v", str(n)]
     else:
         vf = f"{pre},{GRADE},setpts=PTS/{speed},fps=30,tpad=stop_mode=clone:stop_duration={dur},trim=duration={dur},{zp},setsar=1"
-        cmd = ["ffmpeg", "-v", "error", "-y"] + (["-t", str(upto)] if upto else []) + ["-i", str(RAW / src), "-vf", vf, "-frames:v", str(n)]
+        cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(ss)] + (["-t", str(upto)] if upto else []) + ["-i", str(RAW / src), "-vf", vf, "-frames:v", str(n)]
     subprocess.run(cmd + ["-an", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(out)], check=True)
     return out
 
@@ -149,6 +149,6 @@ JOBS = {
     B, seg_dur=3.6, end=("IMG_0189.MOV", ["Found at Target.", "Mostly for me."], {"z": 0.12, "speed": 0.3})),
 }
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--b" not in sys.argv:
     for n in sys.argv[1:] or JOBS:
         build(n, *JOBS[n])
