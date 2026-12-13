@@ -12,13 +12,13 @@ ROT = {"0260": 1, "0262": 1, "0258": 2, "0263": 2}  # 0258/0263 carry -180 metad
 
 # (clip, start, length)
 CLIPS = [("0256", 0.0, 2.2), ("0252", 0.2, 2.0), ("0254", 0.4, 1.6), ("0246", 0.2, 1.4), ("0248", 0.0, 1.4),
-         ("0257", 0.3, 1.6), ("0260", 0.8, 2.6), ("0262", 0.0, 1.8), ("0263", 0.3, 2.6), ("0263", 7.4, 2.5)]
+         ("0257", 0.3, 1.6), ("0260", 0.8, 2.6), ("0262", 0.0, 1.8), ("0263", 0.3, 2.6), ("0262", 6.4, 2.0), ("0263", 7.2, 2.7)]  # last 2 = clean finished-product shots, no text
 
 
 def seg(i, c, ss, d):
     out = TMP / f"cc_{i}.mp4"
     rot = f"transpose={ROT[c]}," if c in ROT else ""
-    vf = f"{rot}scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{GRADE},fps=30,setsar=1"
+    vf = f"{rot}scale=1350:2400:force_original_aspect_ratio=increase,crop=1080:1920,{GRADE},noise=alls=5:allf=t,fps=30,setsar=1"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", str(d), "-i", str(RAW / f"IMG_{c}.MOV"), "-vf", vf,
                     "-an", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(out)], check=True)
     return out
@@ -56,7 +56,7 @@ def build():
     ovs = [(text(["The trending letter bead", "bag charm. Make your own:"], y=300, italic_last=True), 0, 3.6),
            (text(["Perfect for craft night", "with the girls"], italic_last=True), 5.6, 8.8),
            (text(["Paracord, letter beads", "+ a tiny scarf bow"], italic_last=True), 10.2, 13.4),
-           (text(["Comment CHARMKIT", "for everything I used"], italic_last=True), T - 3.6, T)]
+           (text(["Comment CHARMKIT", "for everything I used"], italic_last=True), T - 7.3, T - 4.7)]
     args = ["ffmpeg", "-v", "error", "-y", "-i", str(base)]; fc = []; last = "0:v"
     for i, (im, t0, t1) in enumerate(ovs):
         p = TMP / f"cc_ov{i}.png"; im.save(p); args += ["-i", str(p)]
