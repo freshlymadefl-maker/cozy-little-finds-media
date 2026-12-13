@@ -11,10 +11,10 @@ FLASH, END = 0.25, 3.4
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">'
 CSS = ("*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#F3EEE7;"
        "font-family:'Courier Prime',monospace;color:#1A1A1A;position:relative}"
-       ".hd{position:absolute;left:130px;right:130px;top:290px;text-align:center}"
-       ".k{font-size:34px;color:#8A8178;letter-spacing:1px}"
+       ".hd{position:absolute;left:130px;right:130px;top:280px;text-align:center}"
+       ".k{font-size:40px;color:#8A8178;letter-spacing:1px}"
        ".big{font-weight:700;font-size:128px;line-height:1;margin-top:8px;letter-spacing:-3px}"
-       ".sub{font-size:44px;font-weight:700;margin-top:14px}")
+       ".sub{font-size:64px;font-weight:700;margin-top:16px;line-height:1.08;letter-spacing:-1px}")
 
 
 def render(name, body):
@@ -32,15 +32,15 @@ def ff(*a):
 
 
 bg = render("bg", '<div class="hd"><div class="k">funny printable birthday cards</div>'
-                  '<div class="big">tap + hold</div><div class="sub">to stop on your card.</div></div>')
+                  '<div class="big">tap + hold</div><div class="sub">to stop on the card<br>for you.</div></div>')
 endbg = render("endbg", '<div class="hd"><div class="k">found yours?</div>'
                         '<div class="big" style="font-size:112px">print it tonight.</div>'
-                        '<div class="sub" style="font-size:38px">FreshlyMadeFL on Etsy</div></div>')
+                        '<div class="sub" style="font-size:52px">FreshlyMadeFL on Etsy</div></div>')
 
 cards = sorted(p for p in CARDS.glob("*.jpg") if not p.name.startswith(("18_", "31_")))
 random.seed(7); random.shuffle(cards)
 segs = []
-SQ = 960; Y0 = 1080 - SQ // 2 + 40  # card square spans ~600..1560
+SQ = 900; Y0 = 670  # card square spans ~600..1560
 for i, c in enumerate(cards):
     s = TMP / f"s{i:02d}.mp4"
     ff("-loop", "1", "-t", f"{FLASH}", "-i", str(bg), "-loop", "1", "-t", f"{FLASH}", "-i", str(c),
@@ -62,8 +62,8 @@ ff(*gi, "-filter_complex",
 e = TMP / "end.mp4"
 ff("-loop", "1", "-t", f"{END}", "-i", str(endbg), "-loop", "1", "-t", f"{END}", "-i", str(grid),
    "-filter_complex",
-   f"[1]pad=iw+24:ih+24:12:12:color=#F3EEE7,scale=w='trunc(960*(1+0.04*t/{END})/2)*2':h=-2:eval=frame[c];"
-   f"[0][c]overlay=x=(W-w)/2:y={Y0}+(960-h)/2,noise=alls=5:allf=t,format=yuv420p",
+   f"[1]pad=iw+24:ih+24:12:12:color=#F3EEE7,scale=w='trunc({SQ}*(1+0.04*t/{END})/2)*2':h=-2:eval=frame[c];"
+   f"[0][c]overlay=x=(W-w)/2:y={Y0}+({SQ}-h)/2,noise=alls=5:allf=t,format=yuv420p",
    "-r", "30", "-c:v", "libx264", "-crf", "18", str(e))
 segs.append(e)
 
