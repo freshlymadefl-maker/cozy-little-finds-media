@@ -40,6 +40,8 @@ NOTES = {
  "n27": ["weekend plans:", "relax.", "what i actually did:", "cyber monday prep."],
  "n28": ["dear santa,", "i've been good.", "most of the time.", "some of the time.", "i've been."],
  "n29": ["him: what do you", "want for christmas?", "me: i sent you", "the list.", "in october."],
+ "n30": ["dear santa,", "please bring me", "the energy i had", "in november."],
+ "n31": ["every year i buy", "new scissors.", "every year they", "disappear by", "december 14th."],
 }
 
 
