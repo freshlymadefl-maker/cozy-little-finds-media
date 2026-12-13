@@ -11,8 +11,9 @@ GRADE = "eq=brightness=-0.03:contrast=1.08:gamma=0.92:saturation=0.97,colorbalan
 ROT = {"0260": 1, "0262": 1, "0258": 2, "0263": 2}  # 0258/0263 carry -180 metadata -> other direction
 
 # (clip, start, length)
-CLIPS = [("0256", 0.0, 2.2), ("0252", 0.2, 2.0), ("0254", 0.4, 1.6), ("0246", 0.2, 1.4), ("0248", 0.0, 1.4),
-         ("0257", 0.3, 1.6), ("0260", 0.8, 2.6), ("0262", 0.0, 1.8), ("0263", 0.3, 2.6), ("0262", 6.4, 2.0), ("0263", 7.2, 2.7)]  # last 2 = clean finished-product shots, no text
+CLIPS = [("0256", 0.0, 1.8), ("0252", 0.4, 1.2), ("0254", 0.6, 1.2), ("0246", 0.3, 1.0), ("0248", 0.0, 1.0),
+         ("0257", 0.4, 1.1), ("0260", 1.0, 2.0), ("0263", 0.6, 1.8), ("0262", 6.4, 1.4), ("0263", 7.4, 2.5)]
+# owner refs Dec 13 (everythingenvy, jensgatheringnest, thecreativeknotco): 11-15s, ONE small hook line, fast cuts, clean product ending  # last 2 = clean finished-product shots, no text
 
 
 def seg(i, c, ss, d):
@@ -53,10 +54,7 @@ def build():
     base = TMP / "cc_base.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(base)], check=True)
     T = sum(c[2] for c in CLIPS)
-    ovs = [(text(["The trending letter bead", "bag charm. Make your own:"], y=300, italic_last=True), 0, 3.6),
-           (text(["Perfect for craft night", "with the girls"], italic_last=True), 5.6, 8.8),
-           (text(["Paracord, letter beads", "+ a tiny scarf bow"], italic_last=True), 10.2, 13.4),
-           (text(["Comment CHARMKIT", "for everything I used"], italic_last=True), T - 7.3, T - 4.7)]
+    ovs = [(text(["The trending letter bead", "bag charm. Make your own:"], y=300, italic_last=True), 0, 3.0)]
     args = ["ffmpeg", "-v", "error", "-y", "-i", str(base)]; fc = []; last = "0:v"
     for i, (im, t0, t1) in enumerate(ovs):
         p = TMP / f"cc_ov{i}.png"; im.save(p); args += ["-i", str(p)]
@@ -64,7 +62,7 @@ def build():
     out = OUT / "charms.mp4"
     subprocess.run(args + ["-filter_complex", ";".join(fc), "-map", f"[{last}]", "-c:v", "libx264", "-crf", "20", "-preset", "medium",
                            "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
-    for k, t in enumerate([0.5, 2.5, 4.5, 7, 9.5, 12, 14.5, 16.5, T - 1.0]):
+    for k, t in enumerate([0.5, 2.5, 4, 5.5, 7, 9, 11, 12.8, T - 0.8]):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(out), "-frames:v", "1", "-vf", "scale=240:427",
                         str(TMP / f"cc_chk{k}.jpg")], check=True)
     print("charms", round(T, 2), "s")
