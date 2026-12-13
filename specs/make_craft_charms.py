@@ -7,7 +7,7 @@ RAW = pathlib.Path(r"C:/Users/18134/OneDrive/Desktop/Claude/Cozy Little Finds/am
 TMP = RAW / "tmp"; OUT = pathlib.Path(__file__).resolve().parent.parent / "posts" / "craft"; OUT.mkdir(exist_ok=True)
 FONT = pathlib.Path(__file__).resolve().parent.parent / "fonts" / "PlayfairDisplay-VF.ttf"
 FONTI = pathlib.Path(__file__).resolve().parent.parent / "fonts" / "PlayfairDisplay-Italic-VF.ttf"
-GRADE = "eq=brightness=-0.03:contrast=1.08:gamma=0.92:saturation=0.97,colorbalance=rs=0.06:gs=0.02:bs=-0.06:rm=0.05:gm=0.01:bm=-0.05:rh=0.03:bh=-0.04,curves=all='0/0.03 0.5/0.44 1/0.92',vignette=PI/5"  # owner Dec 13: moody, NOT bright
+GRADE = "eq=brightness=0.0:contrast=0.98:gamma=1.03:saturation=1.0,colorbalance=rs=0.035:gs=-0.025:bs=-0.03:rm=0.04:gm=-0.03:bm=-0.02:rh=0.02:gh=-0.01:bh=-0.02,curves=all='0/0.05 0.5/0.5 1/0.95',vignette=PI/6"  # owner Dec 13: like her refs - soft warm natural, not dark, not bright, no green/grey skin
 ROT = {"0260": 1, "0262": 1, "0258": 2, "0263": 2}  # 0258/0263 carry -180 metadata -> other direction
 
 # (clip, start, length)
