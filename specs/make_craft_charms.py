@@ -11,17 +11,18 @@ GRADE = "eq=brightness=0.0:contrast=0.98:gamma=1.03:saturation=1.0,colorbalance=
 ROT = {"0260": 1, "0262": 1, "0258": 2, "0263": 2}  # 0258/0263 carry -180 metadata -> other direction
 
 # (clip, start, length)
-CLIPS = [("0256", 0.0, 1.8), ("0252", 0.4, 1.2), ("0254", 0.6, 1.2), ("0246", 0.3, 1.0), ("0248", 0.0, 1.0),
-         ("0257", 0.4, 1.1), ("0260", 1.0, 2.0), ("0263", 0.6, 1.8), ("0262", 6.4, 1.4), ("0263", 7.4, 2.5)]
+CLIPS = [("0268", 1.0, 3.0, 4.0), ("0252", 0.4, 1.0), ("0254", 0.6, 1.0), ("0270", 8.0, 2.6, 3.0),
+         ("0260", 1.0, 1.3), ("0263", 0.6, 1.3), ("0271", 0.3, 2.0), ("0274", 0.5, 2.6), ("0275", 0.2, 1.9)]
+# v6 (owner's 2nd batch): spell KENZIE timelapse hook -> beads -> threading -> clasp/bow -> name close-up -> clean finished pair
 # owner refs Dec 13 (everythingenvy, jensgatheringnest, thecreativeknotco): 11-15s, ONE small hook line, fast cuts, clean product ending  # last 2 = clean finished-product shots, no text
 
 
-def seg(i, c, ss, d):
+def seg(i, c, ss, d, speed=1.0):
     out = TMP / f"cc_{i}.mp4"
     rot = f"transpose={ROT[c]}," if c in ROT else ""
-    vf = f"{rot}scale=1350:2400:force_original_aspect_ratio=increase,crop=1080:1920,{GRADE},noise=alls=5:allf=t,fps=30,setsar=1"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", str(d), "-i", str(RAW / f"IMG_{c}.MOV"), "-vf", vf,
-                    "-an", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(out)], check=True)
+    vf = f"setpts=PTS/{speed},{rot}scale=1350:2400:force_original_aspect_ratio=increase,crop=1080:1920,{GRADE},noise=alls=5:allf=t,fps=30,setsar=1"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", str(d * speed), "-i", str(RAW / f"IMG_{c}.MOV"), "-vf", vf,
+                    "-an", "-t", str(d), "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", str(out)], check=True)
     return out
 
 
@@ -62,7 +63,7 @@ def build():
     out = OUT / "charms.mp4"
     subprocess.run(args + ["-filter_complex", ";".join(fc), "-map", f"[{last}]", "-c:v", "libx264", "-crf", "20", "-preset", "medium",
                            "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
-    for k, t in enumerate([0.5, 2.5, 4, 5.5, 7, 9, 11, 12.8, T - 0.8]):
+    for k, t in enumerate([0.5, 2.5, 3.5, 5.5, 7.4, 8.6, 10.2, 12.2, T - 0.8]):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(out), "-frames:v", "1", "-vf", "scale=240:427",
                         str(TMP / f"cc_chk{k}.jpg")], check=True)
     print("charms", round(T, 2), "s")
