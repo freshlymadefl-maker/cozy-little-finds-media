@@ -7,7 +7,7 @@ RAW = pathlib.Path(r"C:/Users/18134/OneDrive/Desktop/Claude/Cozy Little Finds/am
 TMP = RAW / "tmp"; OUT = pathlib.Path(__file__).resolve().parent.parent / "posts" / "craft"; OUT.mkdir(exist_ok=True)
 FONT = pathlib.Path(__file__).resolve().parent.parent / "fonts" / "PlayfairDisplay-VF.ttf"
 FONTI = pathlib.Path(__file__).resolve().parent.parent / "fonts" / "PlayfairDisplay-Italic-VF.ttf"
-GRADE = "eq=brightness=0.0:contrast=0.98:gamma=1.03:saturation=1.0,colorbalance=rs=0.035:gs=-0.025:bs=-0.03:rm=0.04:gm=-0.03:bm=-0.02:rh=0.02:gh=-0.01:bh=-0.02,curves=all='0/0.05 0.5/0.5 1/0.95',vignette=PI/6"  # owner Dec 13: like her refs - soft warm natural, not dark, not bright, no green/grey skin
+GRADE = "eq=brightness=0.0:contrast=0.98:gamma=1.09:saturation=1.0,colorbalance=rs=0.035:gs=-0.025:bs=-0.03:rm=0.04:gm=-0.03:bm=-0.02:rh=0.02:gh=-0.01:bh=-0.02,curves=all='0/0.05 0.5/0.5 1/0.95',vignette=PI/9"  # owner Dec 13: like her refs - soft warm natural, not dark, not bright, no green/grey skin
 ROT = {"0260": 1, "0262": 1, "0258": 2, "0263": 2}  # 0258/0263 carry -180 metadata -> other direction
 
 # (clip, start, length)
@@ -57,7 +57,8 @@ def build():
     base = TMP / "cc_base.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(base)], check=True)
     T = sum(c[2] for c in CLIPS)
-    ovs = [(text(["The trending letter bead", "bag charm. Make your own:"], y=300, italic_last=True), 0, 3.0)]
+    ovs = [(text(["The trending letter bead", "bag charm. Make your own:"], y=300, italic_last=True), 0, 3.0),
+           (text(["Comment CHARMKIT", "for everything I used"], y=300, italic_last=True), T - 3.8, T - 1.9)]  # closing CTA on 2nd-to-last shot; last shot stays clean (owner)
     args = ["ffmpeg", "-v", "error", "-y", "-i", str(base)]; fc = []; last = "0:v"
     for i, (im, t0, t1) in enumerate(ovs):
         p = TMP / f"cc_ov{i}.png"; im.save(p); args += ["-i", str(p)]
@@ -65,7 +66,7 @@ def build():
     out = OUT / "charms.mp4"
     subprocess.run(args + ["-filter_complex", ";".join(fc), "-map", f"[{last}]", "-c:v", "libx264", "-crf", "20", "-preset", "medium",
                            "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
-    for k, t in enumerate([0.3, 1.0, 1.8, 3.0, 5.0, 8.0, 11.0, 13.5, T - 0.8]):
+    for k, t in enumerate([0.3, 1.8, 4.0, 6.0, 8.0, 11.0, 13.5, T - 2.8, T - 0.8]):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(out), "-frames:v", "1", "-vf", "scale=240:427",
                         str(TMP / f"cc_chk{k}.jpg")], check=True)
     print("charms", round(T, 2), "s")
