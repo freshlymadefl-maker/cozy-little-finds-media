@@ -83,10 +83,12 @@ def gift_tag(im, lines, y=1300):
         d.text((tx + (w - 100 - f.getlength(l)) / 2, y + 16 + i * lh), l, font=f, fill=INK)
 
 
-def card(hook, label=None, tags=None, label_y=1300):
-    im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
-    if hook: hook_banner(im, HOOKS.get(hook[0], hook))
-    if label: gift_tag(im, label, label_y)
+def card(hook, label=None, tags=None, label_y=None):
+    """Dec 15 owner: text was covering the products. Hook only on the first clip; product tag sits at the TOP
+    (right under the hook, or alone at y=290), never mid-frame."""
+    im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); y = 290
+    if hook: y = hook_banner(im, HOOKS.get(hook[0], hook)) + 24
+    if label: gift_tag(im, label, label_y or y)
     if tags: draw_tags(im, tags, y=1560)
     return im
 
@@ -96,7 +98,7 @@ def payoff(lines, tags):
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     f = mfont(58, 800)
     for l in lines: f = min(f, fit(l, 58, 800, 760), key=lambda q: q.size)
-    lh = f.size + 14; h = lh * len(lines) + 44; w = max(f.getlength(l) for l in lines) + 90; x0 = (1080 - w) / 2; y = 700
+    lh = f.size + 14; h = lh * len(lines) + 44; w = max(f.getlength(l) for l in lines) + 90; x0 = (1080 - w) / 2; y = 290
     d.rounded_rectangle([x0, y, x0 + w, y + h], 28, fill=(255, 255, 255, 245))
     for i, l in enumerate(lines): d.text(((1080 - f.getlength(l)) / 2, y + 22 + i * lh), l, font=f, fill=RED)
     star(d, x0 + w - 6, y + 4, 24, (204, 0, 0, 255)); star(d, x0 + 6, y + h - 4, 16, (204, 0, 0, 255))
@@ -136,15 +138,15 @@ def seg(src, dur, name, speed=0.5, z=0.07, crop=None, upto=None, ss=0):
 
 
 def timeline(hook, items, tags, seg_dur=3.2, end=None):
+    """Dec 15 owner: no clip twice. Hook on clip 1 only; the end quip + CTA ride on the LAST clip (its zoom just continues)."""
     segs, ovs, t = [], [], 0.0
-    for clip, label, *opt in items:
+    for k, (clip, label, *opt) in enumerate(items):
         segs.append((clip, seg_dur, opt[0] if opt else {}))
-        ovs.append((card(hook, label, tags), t, t + seg_dur)); t += seg_dur
+        ovs.append((card(hook if k == 0 else None, label, tags), t, t + seg_dur)); t += seg_dur
     if end:
-        clip, lines, *opt = end; o = dict(opt[0]) if opt else {"z": 0.1}
-        segs.append((clip, 3.2, o)); ovs.append((payoff(lines, tags), t, t + 3.2)); t += 3.2
-        o2 = dict(o); o2["z"] = 0.05
-        segs.append((clip, 3.4, o2)); ovs.append((cta(tags), t, t + 3.4)); t += 3.4
+        last = items[-1][0]; lines = end[1]
+        segs.append((last, 3.0, {"z": 0.03})); ovs.append((payoff(lines, tags), t, t + 3.0)); t += 3.0
+        segs.append((last, 3.4, {"z": 0.02})); ovs.append((cta(tags), t, t + 3.4)); t += 3.4
     ovs[0] = (ovs[0][0], 0, ovs[0][2])
     return segs, ovs
 
