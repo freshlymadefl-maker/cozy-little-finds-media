@@ -31,13 +31,13 @@ def sharpest(src, ss, length, name):
 _USED = {}
 
 
-def seg(src, dur, name, speed=0.5, z=0.07, crop=None, upto=None, ss=0):
+def seg(src, dur, name, speed=0.5, z=0.07, crop=None, upto=None, ss=0, full=False):
     out = m.TMP / f"{name}.mp4"; src = m.RAW / src
     pre = "scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840"
     if crop: pre += f",crop={crop[2]*2}:{crop[3]*2}:{crop[0]*2}:{crop[1]*2},scale=2160:3840"
     L = dur_of(src) - ss
     if upto: L = min(L, upto)
-    mot = min(L, dur * 0.55, 2.2)          # real-speed motion first
+    mot = min(L, dur) if full else min(L, dur * 0.55, 2.2)          # real-speed motion first (full=True: let a pan play out)
     # Dec 15 owner: never restart a clip ("restarting the video a bunch of times... weird"). A clip already shown in this
     # reel gets NO replayed motion; if it directly follows itself, its zoom continues from where the last one stopped.
     job = name.rsplit("_", 1)[0]
@@ -87,8 +87,9 @@ v.J["hosting2"] = m.timeline(["Holiday hosting,", "the lazy way"], [
 # Dec 15 owner: Sauz reel looped one 0.5s clip 3x; she shot several sauces + the pasta. Use them all, no restarts.
 v.J["pasta2"] = m.timeline(["Pasta night,", "your way:"], [
     S("0199", ["Brami protein pasta"], upto=0.6),
+    S("0196t", ["Sauz sauces:", "pick your favorite"], full=True),
+    S("0197", ["Sauz Brown Butter", "Alfredo"]),
     S("0198t", ["Sauz Creamy", "Artichoke Alfredo"]),
-    S("0196t", ["Sauz Hot Honey Marinara"]),
     S("0200", ["Dan-O's Original", "seasoning"]),
     S("0201", ["Dan-O's Italian-O"])],
     b.B, seg_dur=3.0, end=S("0201", ["Boil. Pour. Sprinkle.", "Accept compliments."], z=0.10))
