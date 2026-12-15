@@ -28,6 +28,9 @@ def sharpest(src, ss, length, name):
     return ss + (fr.index(best)) / 30.0
 
 
+_USED = {}
+
+
 def seg(src, dur, name, speed=0.5, z=0.07, crop=None, upto=None, ss=0):
     out = m.TMP / f"{name}.mp4"; src = m.RAW / src
     pre = "scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840"
@@ -35,17 +38,28 @@ def seg(src, dur, name, speed=0.5, z=0.07, crop=None, upto=None, ss=0):
     L = dur_of(src) - ss
     if upto: L = min(L, upto)
     mot = min(L, dur * 0.55, 2.2)          # real-speed motion first
+    # Dec 15 owner: never restart a clip ("restarting the video a bunch of times... weird"). A clip already shown in this
+    # reel gets NO replayed motion; if it directly follows itself, its zoom continues from where the last one stopped.
+    job = name.rsplit("_", 1)[0]
+    if _USED.get("job") != job: _USED.clear(); _USED["job"] = job
+    z0 = 1.0
+    if src in _USED:
+        mot = 0
+        if _USED.get("last") == src: z0 = _USED["zend"]
     hold = dur - mot
     a = m.TMP / f"{name}_a.mp4"; b = m.TMP / f"{name}_b.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", str(mot), "-i", str(src), "-vf",
+    if mot > 0: subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", str(mot), "-i", str(src), "-vf",
                     f"{pre},{G},scale=1080:1920:flags=lanczos,fps=30,setsar=1", "-frames:v", str(round(mot * 30))] + ENC + [str(a)], check=True)
     t = sharpest(src, ss, L, name)
     png = m.TMP / f"{name}_still.png"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(src), "-frames:v", "1", "-vf", f"{pre},{G}", str(png)], check=True)
     n = round(hold * 30)
+    _USED[src] = 1; _USED["last"] = src; _USED["zend"] = z0 + z
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(png), "-vf",
-                    f"scale=4320:7680:flags=lanczos,zoompan=z='1+{z}*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s=1080x1920:fps=30,setsar=1",
+                    f"scale=4320:7680:flags=lanczos,zoompan=z='{z0}+{z}*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s=1080x1920:fps=30,setsar=1",
                     "-frames:v", str(n)] + ENC + [str(b)], check=True)
+    if mot == 0:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(b), "-c", "copy", str(out)], check=True); return out
     lst = m.TMP / f"{name}_ab.txt"; lst.write_text(f"file '{a.as_posix()}'\nfile '{b.as_posix()}'\n")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)], check=True)
     return out
@@ -70,6 +84,20 @@ v.J["hosting2"] = m.timeline(["Holiday hosting,", "the lazy way"], [
     S("0171", ["Hot drink bomb"]),
     S("0195t", ["Starbucks coffee for", "the morning after"])],
     b.B, seg_dur=3.0, end=S("0176", ["No dishes.", "Big win."], z=0.12))
+# Dec 15 owner: Sauz reel looped one 0.5s clip 3x; she shot several sauces + the pasta. Use them all, no restarts.
+v.J["pasta2"] = m.timeline(["Pasta night,", "your way:"], [
+    S("0199", ["Brami protein pasta"], upto=0.6),
+    S("0198t", ["Sauz Creamy", "Artichoke Alfredo"]),
+    S("0196t", ["Sauz Hot Honey Marinara"]),
+    S("0200", ["Dan-O's Original", "seasoning"]),
+    S("0201", ["Dan-O's Italian-O"])],
+    b.B, seg_dur=3.0, end=S("0201", ["Boil. Pour. Sprinkle.", "Accept compliments."], z=0.10))
+v.J["sauz2"] = m.timeline(["The jarred sauce", "that tastes homemade:"], [
+    S("0197", ["Sauz Brown Butter", "Alfredo"]),
+    S("0198t", ["Sauz Creamy", "Artichoke Alfredo"]),
+    S("0196t", ["Sauz Hot Honey Marinara"]),
+    S("0199", ["Brami protein pasta", "to go with it"], upto=0.6)],
+    b.B, seg_dur=3.0, end=S("0199", ["Boil. Pour.", "Accept compliments."], z=0.10))
 SKIP = {"teengifts", "manners"}  # no matching Target footage; stay drafted
 if __name__ == "__main__":
     import make_tt_music as tt
