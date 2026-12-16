@@ -16,8 +16,8 @@ def elf_moved():
 
 def gonna_go():
     key = "gonna_go_2027"
-    ST = r"C:\Users\18134\OneDrive\Desktop\Claude\Cozy Little Finds\amzvid\stock\xmas\6396130.mp4"
-    ins = [B.T("bc9cde74"), ["-stream_loop", "-1", "-ss", "1", "-i", ST], B.L(B.top(key, "me reading my 2027<br>resolutions out loud", 58, 285, True))]
+    ST = r"C:\Users\18134\OneDrive\Desktop\Claude\Cozy Little Finds\amzvid\stock\xmas\8114934.mp4"
+    ins = [B.T("bc9cde74"), ["-stream_loop", "-1", "-ss", "0", "-i", ST], B.L(B.top(key, "me reading my 2027<br>resolutions out loud", 58, 285, True))]
     # 720x1178 source: scale to width, pad the green to 9:16, clean key + alpha opening for the watermark text
     fc = (f"[1:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,eq=brightness=-0.04[b];[0:v]scale=1080:-2,crop=1080:ih-230:0:45,pad=1080:1920:0:oh-ih:color=0x00FC0D,fps=30,format=rgba,"
           f"chromakey=0x00FC0D:0.20:0.06,despill=type=green,split[c][a];[a]alphaextract,erosion,erosion,erosion,dilation,dilation,dilation[m];"
