@@ -24,5 +24,13 @@ def gonna_go():
           f"[c][m]alphamerge[k];[b][k]overlay=0:0:shortest=1[v];[v][2:v]overlay=0:0")
     B.run(key, ins, fc, 7.4, 2.0)
 
+def elf_wrapped():
+    key = "elf_wrapped"
+    ins = [B.T("c2e185e7"), B.L(B.bg("b_presents2.jpg")), B.L(B.top(key, "me when the last present<br>is finally wrapped", 58, 285, True))]
+    fc = (f"[1:v]scale=1080:1920,setsar=1[b];[0:v]{B.CROP},fps=30,format=rgba,chromakey=0x00FE42:0.13:0.05,split[c][a];"
+          f"[a]alphaextract,erosion,erosion,erosion,dilation,dilation,dilation[m];[c][m]alphamerge[k];"
+          f"[b][k]overlay=0:0:shortest=1[v];[v][2:v]overlay=0:0")
+    B.run(key, ins, fc, 15.6, 3.5)
+
 if __name__ == "__main__":
     for n in (sys.argv[1:] or ["elf_moved", "gonna_go"]): globals()[n]()
