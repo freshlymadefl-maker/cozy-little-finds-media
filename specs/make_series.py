@@ -74,8 +74,8 @@ R.update({
     dict(src=CASH, ss=14.8, dur=1.0, grade=G_OWN, z=0.02, boxes=CTA_A + [("follow for find #3", 1350)], ad=True),
   ]),
   "find3-skills": (3, [
-    dict(src=X / "6136808.mp4", ss=1.0, dur=2.2, grade=G_STOCK, hook=["GIFTS OPENED", "BY 7PM."], boxes=[("now what?", 1300)]),
-    dict(src=SKILLS, ss=0.2, dur=2.2, grade=G_OWN, hook=["THIS GAME."], ad=True),
+    dict(src=X / "6136808.mp4", ss=1.0, dur=2.2, grade=G_STOCK, hook=["ALL THE GIFTS", "ARE OPEN."], boxes=[("...now everyone's on their phones", 1300)]),
+    dict(src=SKILLS, ss=0.2, dur=2.2, grade=G_OWN, hook=["SO I PULLED", "OUT THIS GAME."], ad=True),
     dict(src=X / "6519523.mp4", ss=1.0, dur=2.0, grade=G_STOCK, boxes=[("cups, ping pong balls,", 1250), ("30-second challenges", 1350)]),
     dict(src=SKILLS, ss=11.0, dur=2.0, grade=G_OWN, z=0.03, boxes=[("ages 8 to grandma", 1300)], ad=True),
     dict(src=X / "6519535.mp4", ss=1.0, dur=2.0, grade=G_STOCK, boxes=[("aunt linda is undefeated", 1250), ("nobody saw it coming", 1350)]),
