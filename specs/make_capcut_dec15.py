@@ -16,9 +16,12 @@ def elf_moved():
 
 def gonna_go():
     key = "gonna_go_2027"
-    ins = [B.T("bc9cde74"), B.L(B.bg("b_presents.jpg")), B.L(B.top(key, "me walking into 2027 with zero plan and a full Amazon cart", 62, 290))]
-    fc = (f"[1:v]scale=1080:1920,setsar=1[b];[0:v]{B.CROP},fps=30,chromakey=0x00FC0D:0.28:0.08[k];"
-          f"[b][k]overlay=0:0:shortest=1[v];[v][2:v]overlay=0:0")
+    ST = r"C:\Users\18134\OneDrive\Desktop\Claude\Cozy Little Finds\amzvid\stock\xmas\6396130.mp4"
+    ins = [B.T("bc9cde74"), ["-stream_loop", "-1", "-ss", "1", "-i", ST], B.L(B.top(key, "me reading my 2027<br>resolutions out loud", 58, 285, True))]
+    # 720x1178 source: scale to width, pad the green to 9:16, clean key + alpha opening for the watermark text
+    fc = (f"[1:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,eq=brightness=-0.04[b];[0:v]scale=1080:-2,crop=1080:ih-230:0:45,pad=1080:1920:0:oh-ih:color=0x00FC0D,fps=30,format=rgba,"
+          f"chromakey=0x00FC0D:0.20:0.06,despill=type=green,split[c][a];[a]alphaextract,erosion,erosion,erosion,dilation,dilation,dilation[m];"
+          f"[c][m]alphamerge[k];[b][k]overlay=0:0:shortest=1[v];[v][2:v]overlay=0:0")
     B.run(key, ins, fc, 7.4, 2.0)
 
 if __name__ == "__main__":
