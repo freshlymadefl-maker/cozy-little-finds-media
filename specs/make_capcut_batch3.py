@@ -34,7 +34,9 @@ def cover(key, tid, txt, band=None, y=None, size=54, labels=(), cover_t=None):
 def green(key, tid, txt, bg, color, sim=0.16, scale=None, size=54):
     d = dur(tid)
     ins = [B.T(tid), B.L(B.bg(bg)), B.L(cap(key, txt, 285, size))]
-    k = f"[0:v]{B.CROP},fps=30,format=rgba,chromakey=0x{color}:{sim}:0.06,split[c][a];[a]alphaextract,erosion,erosion,erosion,dilation,dilation,dilation[m];[c][m]alphamerge"
+    key_f = ("geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='clip(255-(g(X,Y)-max(r(X,Y),b(X,Y))-14)*12,0,255)',despill=type=green"
+             if color == "GRAD" else f"chromakey=0x{color}:{sim}:0.06")
+    k = f"[0:v]{B.CROP},fps=30,format=rgba,{key_f},split[c][a];[a]alphaextract,erosion,erosion,erosion,dilation,dilation,dilation[m];[c][m]alphamerge"
     k += f",scale={scale}:-2[k];[b][k]overlay=(W-w)/2:H-h:shortest=1" if scale else "[k];[b][k]overlay=0:0:shortest=1"
     B.run(key, ins, f"[1:v]scale=1080:1920,setsar=1[b];{k}[v];[v][2:v]overlay=0:0", round(d - 0.05, 2), min(2.0, d / 2))
 
@@ -81,10 +83,10 @@ G = {
  "wrap_paper":   ("0e9933b2", "me buying more wrapping paper when I have 11 rolls at home", "b_presents.jpg", "02F303", 0.18),
  "music_up":     ("309f50a3", "me turning the Christmas music back up after someone turned it down", "room.jpg", "FD00FD", 0.18),
  "amazon_truck": ("051b463d", "me running to the door when I hear the Amazon truck", "boxes.jpg", "06DD04", 0.20),
- "hint_list":    ("da4dea60", "me sending my husband &ldquo;just a few ideas&rdquo; for my gift", "presents.jpg", "2ABB24", 0.20),
+ "hint_list":    ("da4dea60", "me sending my husband &ldquo;just a few ideas&rdquo; for my gift", "presents.jpg", "22B820", 0.11),
  "white_elephant":("f38fa441", "me to whoever suggested a white elephant this year", "b_presents.jpg", "00FC0D", 0.18),
  "mils_gift":    ("2cdaf756", "me when he says &ldquo;I thought YOU got your mom&rsquo;s gift&rdquo;", "room.jpg", "00F100", 0.18),
- "neighbor_cookies":("d1b9025a", "me eating the cookies I baked &ldquo;for the neighbors&rdquo;", "cookies.jpg", "A8DD84", 0.14),
+ "neighbor_cookies":("d1b9025a", "me eating the cookies I baked &ldquo;for the neighbors&rdquo;", "cookies.jpg", "GRAD", 0),
 }
 if __name__ == "__main__":
     names = sys.argv[1:] or list(C) + list(G)

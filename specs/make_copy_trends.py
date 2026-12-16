@@ -14,7 +14,7 @@ R = {  # key: (image, text, top_px, font_px, duration)
  "astigmatism": ("astig_ai.png", "When the holidays are more beautiful because of your astigmatism", 840, 66, 9.0),
 }
 
-BOXES = {"school_dressup": ["ME: *at my limit*", "SCHOOL: DON&rsquo;T FORGET! Tomorrow is dress like your family&rsquo;s favorite holiday tradition day."]}
+BOXES = {"school_dressup": ["ME: *at my limit*", "SCHOOL: DON&rsquo;T FORGET! Tomorrow is dress like a candle from Bath &amp; Body Works&rsquo; holiday collection day."]}
 
 def text_png(key, txt, top, fs):
     if txt == "BOX":
@@ -24,7 +24,7 @@ def text_png(key, txt, top, fs):
         return B.png("ct_" + key, body)
     body = (f'{FONT}<div style="position:absolute;top:{top}px;left:140px;right:140px;text-align:center;'
             f'font:600 {fs}px \'Playfair Display\';line-height:1.05;letter-spacing:-2.5px;color:#fff;'
-            f'text-shadow:0 2px 10px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4)">{txt}</div>')
+            f'text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.6),0 0 28px rgba(0,0,0,.35)">{txt}</div>')
     return B.png("ct_" + key, body)
 
 def run(key):
