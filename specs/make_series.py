@@ -28,10 +28,10 @@ def ov(name, n, hook=(), boxes=(), ad=False):
         F = ImageFont.truetype(MONO, 30); d.text((1080 - 150 - F.getlength("#ad"), 1500), "#ad", font=F, fill=(255, 255, 255, 215))
     p = TMP / f"{name}.png"; im.save(p); return p
 
-def seg(name, n, src, ss, dur, grade, z=0.0, **kw):
+def seg(name, n, src, ss, dur, grade, z=0.0, cx=0.5, **kw):
     png = ov(name, n, **kw)
     zz = f",zoompan=z='1+{z}*on/{int(dur*30)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" if z else ""
-    fc = (f"[0:v]{grade},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30{zz}[b];[b][1:v]overlay=0:0,format=yuv420p[v]")
+    fc = (f"[0:v]{grade},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*{cx}:0,setsar=1,fps=30{zz}[b];[b][1:v]overlay=0:0,format=yuv420p[v]")
     o = TMP / f"{name}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", str(dur), "-i", str(src), "-i", str(png), "-filter_complex", fc,
                     "-map", "[v]", "-t", str(dur), "-an", "-c:v", "libx264", "-crf", "19", "-r", "30", str(o)], check=True)
@@ -55,6 +55,33 @@ R = {
     dict(src=WALKIE, ss=1.9, dur=0.4, grade=G_OWN, z=0.02, boxes=[("comment BULLSEYE for the link", 1250), ("follow for find #3", 1350)], ad=True),
   ]),
 }
+
+X = ST / "xmas"; DUKE, CASH, SKILLS = RAW / "IMG_0416.MOV", RAW / "IMG_0412.MOV", RAW / "IMG_0423.MOV"
+CTA_A = [("link in bio > Amazon", 1250)]
+R.update({
+  "find2-duke": (2, [
+    dict(src=X / "6265884.mp4", ss=1.0, dur=2.2, grade=G_STOCK, hook=["HE SAID HE", "WANTS NOTHING."]),
+    dict(src=DUKE, ss=0.1, dur=1.4, grade=G_OWN, cx=0.3, hook=["SO I GOT HIM", "A BRICK."], ad=True),
+    dict(src=DUKE, ss=5.2, dur=2.0, grade=G_OWN, cx=0.3, z=0.03, hook=["SO I GOT HIM", "A BRICK."], boxes=[("a brick. of soap.", 1300)], ad=True),
+    dict(src=X / "6518091.mp4", ss=1.0, dur=2.2, grade=G_STOCK, boxes=[("he's weirdly proud of it", 1250), ("showed his brother twice", 1350)]),
+    dict(src=DUKE, ss=7.2, dur=0.6, grade=G_OWN, cx=0.3, z=0.02, boxes=CTA_A + [("follow for find #3", 1350)], ad=True),
+  ]),
+  "find2-cash": (2, [
+    dict(src=X / "6518049.mp4", ss=4.0, dur=2.0, grade=G_STOCK, hook=["THE KID WHO'S", "\"BORED\" AT DINNER."]),
+    dict(src=CASH, ss=0.2, dur=2.2, grade=G_OWN, hook=["GOT HIM A", "MAGIC TRICK."], ad=True),
+    dict(src=CASH, ss=3.6, dur=2.2, grade=G_OWN, z=0.03, boxes=[("empty envelope. then cash.", 1300)], ad=True),
+    dict(src=X / "6518087.mp4", ss=1.0, dur=2.2, grade=G_STOCK, boxes=[("now he's the entertainment", 1250), ("grandpa wants to learn it", 1350)]),
+    dict(src=CASH, ss=14.8, dur=1.0, grade=G_OWN, z=0.02, boxes=CTA_A + [("follow for find #3", 1350)], ad=True),
+  ]),
+  "find3-skills": (3, [
+    dict(src=X / "6136808.mp4", ss=1.0, dur=2.2, grade=G_STOCK, hook=["GIFTS OPENED", "BY 7PM."], boxes=[("now what?", 1300)]),
+    dict(src=SKILLS, ss=0.2, dur=2.2, grade=G_OWN, hook=["THIS GAME."], ad=True),
+    dict(src=X / "6519523.mp4", ss=1.0, dur=2.0, grade=G_STOCK, boxes=[("cups, ping pong balls,", 1250), ("30-second challenges", 1350)]),
+    dict(src=SKILLS, ss=11.0, dur=2.0, grade=G_OWN, z=0.03, boxes=[("ages 8 to grandma", 1300)], ad=True),
+    dict(src=X / "6519535.mp4", ss=1.0, dur=2.0, grade=G_STOCK, boxes=[("aunt linda is undefeated", 1250), ("nobody saw it coming", 1350)]),
+    dict(src=SKILLS, ss=24.0, dur=1.0, grade=G_OWN, z=0.02, boxes=CTA_A + [("follow for find #4", 1350)], ad=True),
+  ]),
+})
 
 for name in (sys.argv[1:] or R):
     n, segs = R[name]
