@@ -21,6 +21,18 @@ H = {
    "plan 3 dinners, not 7. leftovers do the rest", "return the gifts this week before the window closes",
    "take the decorations down with music on. it&rsquo;s a party now", "10-minute nightly reset. timer on, couch after"],
    ["7707975.mp4", "34687879.mp4", "41159929.mp4"]),
+ "ss_story": ("Amazon Super Saturday<br>+ Super Sunday", ["Dec 19 + 20 only",
+   "up to 50% off select home + kitchen", "up to 45% off select last-minute gifts",
+   "look for the &lsquo;Arrives before Christmas&rsquo; label", "my gift lists = link in bio #ad"],
+   ["6210387.mp4", "34687879.mp4", "6269871.mp4"]),
+ "ny_reset": ("January reset finds<br>for tired moms", ["a flat mop with a self-wash bucket",
+   "drawer organizers in every size", "clear bins for the toy explosion",
+   "a cordless stick vac for the crumbs", "one new candle. it&rsquo;s self-care"],
+   ["7707975.mp4", "41159929.mp4", "34687879.mp4"]),
+ "ny_cozy": ("cozy new-year home<br>finds for tired moms", ["a ribbed glass lamp for soft light",
+   "a chunky knit throw for the couch", "a candle that smells expensive",
+   "fabric cubes that hide the mess", "a wall clock that looks vintage"],
+   ["34687879.mp4", "41159929.mp4", "7707975.mp4"]),
 }
 def build(key):
     title, tips, clips = H[key]; out = C.OUT / f"{key}.mp4"
