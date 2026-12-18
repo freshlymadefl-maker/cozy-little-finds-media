@@ -28,11 +28,11 @@ H = {
  "ny_reset": ("January reset finds<br>for tired moms", ["a flat mop with a self-wash bucket",
    "drawer organizers in every size", "clear bins for the toy explosion",
    "a cordless stick vac for the crumbs", "one new candle. it&rsquo;s self-care"],
-   ["7707975.mp4", "41159929.mp4", "34687879.mp4"]),
+   ["ny/40817852.mp4", "ny/39109105.mp4", "ny/9462889.mp4"]),
  "ny_cozy": ("cozy new-year home<br>finds for tired moms", ["a ribbed glass lamp for soft light",
    "a chunky knit throw for the couch", "a candle that smells expensive",
    "fabric cubes that hide the mess", "a wall clock that looks vintage"],
-   ["34687879.mp4", "41159929.mp4", "7707975.mp4"]),
+   ["ny/6263194.mp4", "ny/6343809.mp4", "ny/20393311.mp4"]),
 }
 def build(key):
     title, tips, clips = H[key]; out = C.OUT / f"{key}.mp4"
