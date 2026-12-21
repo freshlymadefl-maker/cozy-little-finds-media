@@ -45,3 +45,9 @@ w, h = pin.size; ph = int(w * 1.5); top = (h - ph) // 2
 pin = pin.crop((0, top, w, top + ph)).resize((1000, 1500))
 pin = title(pin, ["DIY Letter Bead Bag Charm", "the full supply list"], 150, 70, 100)
 pin.save(OUT / "charm_list_pin.jpg", quality=92)
+
+# Pin 3 (Dec 23): scarf-bow close-up -> owner's Amazon collage post (amzn.to/3XPOPAF)
+p3 = frame("0262", 1.2, "transpose=1,")
+w, h = p3.size; ph = int(w * 1.5); top = max(0, (h - ph) // 2)
+p3 = p3.crop((0, top, w, top + ph)).resize((1000, 1500))
+title(p3, ["Trending Keychain DIY", "shop the whole kit"], 150, 76, 100).save(OUT / "charm_collage_pin.jpg", quality=92)
