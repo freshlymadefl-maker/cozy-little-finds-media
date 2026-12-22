@@ -34,7 +34,7 @@ L = {
    ["lw/5919082", "lw/6663326", "xmas/6173546"], "easy_lemon"),
  "dinnerhacks": ("weeknight dinner hacks<br>moms swear by", ["breakfast for dinner is still dinner", "put raw veggies out while they&rsquo;re starving. gone",
    "double the soup. freeze half for a bad Tuesday", "one rotisserie chicken = 3 dinners", "name it something fun. &lsquo;leftovers&rsquo; is now &lsquo;buffet night&rsquo;"],
-   ["lw/37876542", "lw/13152669", "lw/36398123"], "lobby_time"),
+   ["lw/37876542", "lw/13152669", "lw/40909650_crop"], "lobby_time"),
 }
 def build(key):
     title, tips, clips, song = L[key]
