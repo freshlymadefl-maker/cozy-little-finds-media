@@ -36,10 +36,14 @@ def scene(i):
     q = SHADE[0] if not cov else SHADE[1]; im = ImageChops.multiply(ImageEnhance.Color(im).enhance(SAT), Image.new("RGB", im.size, (q + TINT[0], q + TINT[1], q + TINT[2])))
     if cov: im = im.filter(ImageFilter.GaussianBlur(7))
     L, y = [], top
-    for k, t, sz in lines: a, h = layer(t, k, sz); L.append((a, y)); y += h + (34 if k == "b" else 38)
+    for k, t, sz in lines:
+        a, h = layer(t, k, sz)
+        if len(lines) > 5 and k == "s":  # long lists: even baselines
+            f = font("s", sz); off = f.getbbox(t)[1] - f.getbbox("b")[1]; L.append((a, y + 14 + off)); y += int(sz * 1.36)
+        else: L.append((a, y)); y += h + (34 if k == "b" else 38)
     if cov:
-        c = Image.open(COVER).convert("RGB"); cw = cov[1]; c = c.resize((cw, int(cw * c.height / c.width)), Image.LANCZOS)
-        fr = Image.new("RGBA", (cw + 28, c.height + 28), "white"); fr.paste(c, (14, 14)); fr = fr.rotate(-2.5 if i else 2.5, expand=True, resample=Image.BICUBIC)
+        c = Image.open(cov[2] if len(cov) > 2 else COVER).convert("RGB"); cw = cov[1]; c = c.resize((cw, int(cw * c.height / c.width)), Image.LANCZOS)
+        fr = Image.new("RGBA", (cw + 28, c.height + 28), "white"); fr.paste(c, (14, 14)); fr = fr.rotate((-1.2 if i % 2 else 1.2) if len(cov) > 2 else -2.5 if i else 2.5, expand=True, resample=Image.BICUBIC)
         sh = Image.new("RGBA", (fr.width + 120, fr.height + 120)); a = Image.new("L", sh.size); a.paste(fr.getchannel("A"), (60, 80))
         sh = Image.merge("RGBA", (*[Image.new("L", sh.size, 20)] * 3, a.filter(ImageFilter.GaussianBlur(26)).point(lambda v: int(v * .6)))); sh.alpha_composite(fr, (60, 60))
     gl = None
@@ -58,7 +62,7 @@ def scene(i):
             q = min(1, (k + 1) / 7) if i else 1; g = (.86 + .14 * (1 - (1 - q) ** 3)) * (1 + .04 * t)
             v = sh.resize((int(sh.width * g), int(sh.height * g)), Image.BILINEAR); f.alpha_composite(v, ((W - v.width) // 2, max(0, int(cov[0] - 60 + sh.height / 2 - v.height / 2))))
         for j, (a, y) in enumerate(L):
-            st = 0 if (i == 0 or j == 0) else j * 9
+            st = 0 if (i == 0 or j == 0) else j * (5 if len(L) > 5 else 9)
             if k < st: continue
             q = min(1, (k - st + 3) / 8); g = 1 if i == 0 else 1.22 - .22 * (1 - (1 - q) ** 3)
             v = a if g == 1 else a.resize((int(a.width * g), int(a.height * g)), Image.BILINEAR)
@@ -69,6 +73,6 @@ def build(out, frames):
     with ProcessPoolExecutor(3) as ex: segs = list(ex.map(scene, range(len(S))))
     l = TMP / "l.txt"; l.write_text("".join(f"file '{pathlib.Path(s).as_posix()}'\n" for s in segs))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(l), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-maxrate", "9M", "-bufsize", "18M", "-movflags", "+faststart", str(out)], check=True)
-    sh = Image.new("RGB", (1080, 1280)); [sh.paste(Image.open(TMP / f"{i}.jpg"), (i % 3 * 360, i // 3 * 640)) for i in range(len(S))]
+    sh = Image.new("RGB", (1080, 640 * -(-len(S) // 3))); [sh.paste(Image.open(TMP / f"{i}.jpg"), (i % 3 * 360, i // 3 * 640)) for i in range(len(S))]
     sh.save(frames, quality=88); print(out, sum(s[2] for s in S))
 if __name__ == "__main__": build(OUT / "reel5-bold.mp4", OUT / "reel5-bold-frames.jpg")
