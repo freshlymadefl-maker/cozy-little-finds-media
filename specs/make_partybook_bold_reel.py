@@ -7,6 +7,8 @@ from PIL import Image, ImageChops, ImageEnhance, ImageDraw, ImageFont, ImageFilt
 ROOT = pathlib.Path(__file__).resolve().parent.parent; K = ROOT.parent / "amazon-kdp-party-book"
 OUT = ROOT / "posts" / "partybook"; TMP = OUT / "tmp_bold"; TMP.mkdir(exist_ok=True)
 W, H, FPS = 1080, 1920, 30
+COVER, SHADE = K / "cover_front_v3.png", (172, 200)
+TINT, SAT, GLOW = (28, -14, 4), 1.18, 0  # GLOW: soft dark patch behind the words only (0-1), keeps photo colors real
 P1, P2 = K / "photo_10477141.jpg", K / "photo_10477130.jpg"
 def font(kind, size):
     f = ImageFont.truetype(str(ROOT / "fonts" / ("PlayfairDisplay-VF.ttf" if kind == "s" else "Montserrat-VF.ttf")), size)
@@ -31,15 +33,19 @@ def scene(i):
     ph, (cx, cy, z0), dur, top, lines, cov = S[i]; n = int(dur * FPS)
     im = Image.open(ph).convert("RGB"); s = max(W / im.width, H / im.height) * z0 * 1.12
     im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
-    q = 172 if not cov else 200; im = ImageChops.multiply(ImageEnhance.Color(im).enhance(1.18), Image.new("RGB", im.size, (q + 28, q - 14, q + 4)))
+    q = SHADE[0] if not cov else SHADE[1]; im = ImageChops.multiply(ImageEnhance.Color(im).enhance(SAT), Image.new("RGB", im.size, (q + TINT[0], q + TINT[1], q + TINT[2])))
     if cov: im = im.filter(ImageFilter.GaussianBlur(7))
     L, y = [], top
     for k, t, sz in lines: a, h = layer(t, k, sz); L.append((a, y)); y += h + (34 if k == "b" else 38)
     if cov:
-        c = Image.open(K / "cover_front_v3.png").convert("RGB"); cw = cov[1]; c = c.resize((cw, int(cw * c.height / c.width)), Image.LANCZOS)
+        c = Image.open(COVER).convert("RGB"); cw = cov[1]; c = c.resize((cw, int(cw * c.height / c.width)), Image.LANCZOS)
         fr = Image.new("RGBA", (cw + 28, c.height + 28), "white"); fr.paste(c, (14, 14)); fr = fr.rotate(-2.5 if i else 2.5, expand=True, resample=Image.BICUBIC)
         sh = Image.new("RGBA", (fr.width + 120, fr.height + 120)); a = Image.new("L", sh.size); a.paste(fr.getchannel("A"), (60, 80))
         sh = Image.merge("RGBA", (*[Image.new("L", sh.size, 20)] * 3, a.filter(ImageFilter.GaussianBlur(26)).point(lambda v: int(v * .6)))); sh.alpha_composite(fr, (60, 60))
+    gl = None
+    if GLOW:
+        m = Image.new("L", (W // 4, H // 4)); ImageDraw.Draw(m).rounded_rectangle((25, (top - 60) // 4, W // 4 - 25, (y + 40) // 4), 40, fill=int(255 * GLOW))
+        m = m.filter(ImageFilter.GaussianBlur(32)).resize((W, H), Image.BICUBIC); gl = Image.new("RGBA", (W, H), (58, 18, 26, 0)); gl.putalpha(m)
     out = TMP / f"{i}.mp4"
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
                           "-pix_fmt", "yuv420p", "-crf", "18", "-threads", "2", str(out)], stdin=subprocess.PIPE)
@@ -47,6 +53,7 @@ def scene(i):
         t = k / n; z = 1.12 - .10 * t if i % 2 else 1.02 + .10 * t; w, h = W * 1.12 / z / 1.0, H * 1.12 / z
         w = min(w, im.width); h = w * H / W; x0 = min(max(cx * im.width - w / 2, 0), im.width - w); y0 = min(max(cy * im.height - h / 2, 0), im.height - h)
         f = im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + w, y0 + h)).convert("RGBA")
+        if gl: f.alpha_composite(gl)
         if cov:
             q = min(1, (k + 1) / 7) if i else 1; g = (.86 + .14 * (1 - (1 - q) ** 3)) * (1 + .04 * t)
             v = sh.resize((int(sh.width * g), int(sh.height * g)), Image.BILINEAR); f.alpha_composite(v, ((W - v.width) // 2, max(0, int(cov[0] - 60 + sh.height / 2 - v.height / 2))))
@@ -58,9 +65,10 @@ def scene(i):
             f.alpha_composite(v, (max(0, (W - v.width) // 2), int(y - 60 + a.height / 2 - v.height / 2)))
         p.stdin.write(f.convert("RGB").tobytes())
     p.stdin.close(); p.wait(); f.convert("RGB").resize((360, 640)).save(TMP / f"{i}.jpg", quality=88); return str(out)
-if __name__ == "__main__":
+def build(out, frames):
     with ProcessPoolExecutor(3) as ex: segs = list(ex.map(scene, range(len(S))))
-    l = TMP / "l.txt"; l.write_text("".join(f"file '{pathlib.Path(s).as_posix()}'\n" for s in segs)); out = OUT / "reel5-bold.mp4"
+    l = TMP / "l.txt"; l.write_text("".join(f"file '{pathlib.Path(s).as_posix()}'\n" for s in segs))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(l), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-maxrate", "9M", "-bufsize", "18M", "-movflags", "+faststart", str(out)], check=True)
     sh = Image.new("RGB", (1080, 1280)); [sh.paste(Image.open(TMP / f"{i}.jpg"), (i % 3 * 360, i // 3 * 640)) for i in range(len(S))]
-    sh.save(OUT / "reel5-bold-frames.jpg", quality=88); print(out, sum(s[2] for s in S))
+    sh.save(frames, quality=88); print(out, sum(s[2] for s in S))
+if __name__ == "__main__": build(OUT / "reel5-bold.mp4", OUT / "reel5-bold-frames.jpg")
