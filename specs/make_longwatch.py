@@ -35,6 +35,28 @@ L = {
  "dinnerhacks": ("weeknight dinner hacks<br>moms swear by", ["breakfast for dinner is still dinner", "put raw veggies out while they&rsquo;re starving. gone",
    "double the soup. freeze half for a bad Tuesday", "one rotisserie chicken = 3 dinners", "name it something fun. &lsquo;leftovers&rsquo; is now &lsquo;buffet night&rsquo;"],
    ["lw/37876542", "lw/13152669", "lw/40909650_crop"], "lobby_time"),
+ # Dec 23 2026 weekly run: Jan 11-17
+ "longjanuary": ("signs you&rsquo;re in the<br>long part of January", ["it&rsquo;s been January for nine weeks", "soup four nights in a row. on purpose",
+   "pajamas by 5:15. it&rsquo;s dark, it counts", "the gym is packed. so you&rsquo;ve heard", "you already looked up when spring break is"],
+   ["ny/20393311", "gift/27938665", "ny/6263194"], "easy_lemon"),
+ "laundry": ("laundry hacks for moms<br>who are over it", ["one mesh bag per kid. the socks never leave it", "one load a day. start it with your coffee",
+   "roll the towels. nobody is grading you", "everyone puts away their own pile", "the chair is a closet now. accept it"],
+   ["ny/34774896", "ny/6343809", "lw/6391707"], "lobby_time"),
+ "groceries": ("grocery hacks<br>moms swear by", ["check the pantry first. there are 6 cans of corn", "order pickup. you can&rsquo;t impulse-buy from the car",
+   "plan 4 dinners, not 7. life happens", "freeze the bread. toast it by the slice", "never shop hungry. we remember last time"],
+   ["lw/37876542", "ny/39121933", "lw/40909650_crop"], "funkorama"),
+ "fiveminute": ("5-minute resets for<br>a messy house", ["clear one counter. the whole kitchen looks clean", "basket on the stairs. it goes up once a day",
+   "run the dishwasher every night. half full is fine", "one trash bag lap through the car", "light a candle. people assume you cleaned"],
+   ["ny/40817852", "ny/39121933", "ny/40429172"], "easy_lemon"),
+ "longweekend": ("how to survive a<br>3-day weekend", ["one outing a day. the library is free and warm", "breakfast for dinner. nobody complains",
+   "build the fort Friday. it lives there till Monday", "everyone gets a screen hour. make it your nap", "Monday bedtime is 7:30. yours too"],
+   ["gift/6813069", "lw/41489970", "lw/12742709"], "lobby_time"),
+ "dayoff": ("what I actually want<br>on my day off", ["coffee. hot. start to finish", "the bathroom door, closed", "someone else deciding dinner",
+   "a nap nobody asks me about", "to miss everyone. briefly"],
+   ["gift/5607537", "lw/10758625", "gift/27938665"], "easy_lemon"),
+ "momtexts": ("texts every mom friend<br>has sent", ["&lsquo;omw!&rsquo; (still in the shower)", "&lsquo;we need to do dinner soon&rsquo; (since 2024)",
+   "&lsquo;wait is it pajama day or picture day&rsquo;", "&lsquo;omg just seeing this&rsquo; (saw it Tuesday)", "&lsquo;wine?&rsquo; (a complete sentence)"],
+   ["ny/6263194", "lw/8472663", "ny/20393311"], "funkorama"),
 }
 def build(key):
     title, tips, clips, song = L[key]
