@@ -13,12 +13,12 @@ S = [("v","41243746.mp4",3.0,2.7,"crop=iw*0.70:ih*0.70:iw*0.16:ih*0.29","valenti
      ("p","p_81uEZl3UE8L.jpg",0,3.1,"crop=844:1500:x='30+330*t/3.1':y=0","it&rsquo;s just a mug with<br>a candle under it",300),
      ("p","p_71GHzOhgINL.jpg",0,3.1,"crop=726:1290:x='120+430*t/3.1':y=0","2 mugs, 4 forks, 8 candles.<br>wine not included. rude.",300),
      ("v","8803783.mp4",0.6,3.5,"crop=iw*0.94:ih*0.94","add strawberries.<br>call it dinner.",300)]
-def box(t, top, bg="#D13F2F", fg="#FBF6EE", size=70):
+def box(t, top, bg="#6E1423", fg="#FBF6EE", size=70):
     return (f'<div style="position:absolute;top:{top}px;left:0;right:0;text-align:center"><div style="display:inline-block;background:{bg};color:{fg};'
             f'font:500 {size}px Lora;line-height:1.2;letter-spacing:-1px;padding:20px 34px 26px">{t}</div></div>')
 def main():
     T = sum(s[3] for s in S); ins = []; p = []; t = 0; ov = []
-    bodies = [(f"fd{i}", F + box(s[5], s[6])) for i, s in enumerate(S)] + [("fdc", F + box("comment <b style='font-weight:600'>FONDUE</b><br>for the link", 560, "#F2B5B5", "#2B2622", 66))]
+    bodies = [(f"fd{i}", F + box(s[5], s[6])) for i, s in enumerate(S)] + [("fdc", F + box("comment <b style='font-weight:600'>FONDUE</b><br>for the link", 560, "#F3C3CB", "#2A1F1B", 66))]
     with ThreadPoolExecutor(3) as ex: pngs = list(ex.map(lambda b: G.png(*b), bodies))
     for i, (k, f, ss, d, crop, *_ ) in enumerate(S):
         if k == "v": ins += ["-ss", str(ss), "-t", str(d+.2), "-i", str(ST/f)]; pre = "fps=30,"

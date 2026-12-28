@@ -9,7 +9,7 @@ SRC = ROOT / "src/target/dec26"; OUT = ROOT / "posts/target/dec26"; OUT.mkdir(pa
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=DM+Sans:wght@600&display=swap" rel="stylesheet">'
 TMP = pathlib.Path(tempfile.mkdtemp())
-RED, LEMON, BLUE, CREAM, INK = "#D13F2F", "#F3F56B", "#A9BFC6", "#FBF6EE", "#2B2622"
+RED, LEMON, BLUE, CREAM, INK = "#6E1423", "#F4EDB4", "#B4C9D3", "#FBF6EE", "#2A1F1B"
 
 
 def shot(html, out, clear=False):

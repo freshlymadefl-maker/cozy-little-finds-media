@@ -10,7 +10,7 @@ import make_target_dec26 as M, make_tt_music as T
 from make_target_dec26 import RED, LEMON, BLUE, CREAM, INK, shot, ov, card, full, TMP
 M.SRC = M.ROOT / "src/target/dec27"; OUT = M.ROOT / "posts/target/dec27"; OUT.mkdir(parents=True, exist_ok=True)
 T.TRACKS = [("lobby_time.mp3", 2), ("easy_lemon.mp3", 2), ("funkorama.mp3", 2)]
-PINK, BLOOD = "#F2B5B5", "#8E2A3A"   # owner Dec 28: never red + yellow together
+PINK, BLOOD = "#F3C3CB", "#6E1423"   # owner Dec 28: never red + yellow together
 TAG = "#TargetPartner #ClubTarget #Target"
 
 

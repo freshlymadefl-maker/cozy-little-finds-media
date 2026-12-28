@@ -8,7 +8,7 @@ import make_giftcard as G
 import brand_marks as M
 SRC = pathlib.Path(sys.argv[1]).resolve(); ROOT = pathlib.Path(__file__).resolve().parent.parent
 BK = ROOT.parent/"amazon-kdp-party-book"; KIT = ROOT.parent/"cozy-brand-kit"; OUT = SRC/"covers"; OUT.mkdir(exist_ok=True)
-INK, CREAM = "#2B2622", "#FBF6EE"
+INK, CREAM = "#2A1F1B", "#FBF6EE"
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Lora:wght@500;600&family=DM+Sans:wght@400;500;700&family=Montserrat:wght@800&display=swap" rel="stylesheet">'
 def shot(html, png, w, h):
     f = png.with_suffix(".html"); png.unlink(missing_ok=True)
@@ -29,13 +29,13 @@ def frame(pid, t, crop=None, grade=""):
     subprocess.run(["ffmpeg","-v","error","-y","-ss",str(t),"-i",str(SRC/f"{pid}.mp4"),"-frames:v","1","-vf",",".join(vf),"-q:v","2",str(o)], check=True); return o.as_uri()
 DIM = "eq=gamma=0.80:contrast=1.06:saturation=1.10"   # tame the washed-out clips
 def cover(pid, bg, title, box, mark="lemon", extra="", top=330, mx=905, my=0, size=96, pad="30px 44px 36px"):
-    fg = CREAM if box in ("#D13F2F", "#8E2A3A") else INK
+    fg = CREAM if box in ("#6E1423", "#6E1423") else INK
     d = M.doodle(OUT/f"_d{pid}.png", mark, 4, thick=.13, seed=7)
     html = (f'<div style="position:absolute;inset:0;background:url({bg}) center/cover"></div>{extra}'
             f'<div style="position:absolute;top:{top}px;left:110px;right:110px;text-align:center"><div style="display:inline-block;background:{box};color:{fg};padding:{pad};white-space:nowrap;font:500 {size}px/1.12 Lora;letter-spacing:-1.5px">{title}</div></div>'
             f'<img src="{d.as_uri()}" style="position:absolute;width:250px;left:{mx-125}px;top:{(my or top+260)-125}px;transform:rotate(-8deg)">')
     shot(html, OUT/f"{pid}.png", 1080, 1920); d.unlink()
-R, L, B, O, P = "#D13F2F", "#F3F56B", "#A9BFC6", "#E99043", "#F2B5B5"   # owner: never R + L together (McDonald's)
+R, L, B, O, P = "#6E1423", "#F4EDB4", "#B4C9D3", "#E99043", "#F3C3CB"   # owner: never R + L together (McDonald's)
 def big(pid, bg, rows, mark=None, top=330, mx=880, my=1450):
     """No box: small Playfair line(s) + one huge Montserrat line, white on the photo. rows = [(text, 's'|'b', px)]"""
     d = M.doodle(OUT/f"_d{pid}.png", mark or "lemon", 4, thick=.13, seed=7)
