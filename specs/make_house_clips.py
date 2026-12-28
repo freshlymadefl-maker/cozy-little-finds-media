@@ -45,6 +45,8 @@ V={
  "rps":([("IMG_0963.mp4",0,10.9,1.0,ASIS709)],
    [(0,99,290,"deciding what to do today"),(0,2.2,1300,"scissors: online shopping"),(2.2,3.7,1300,"paper: 5 more minutes of online shopping"),(3.7,6.2,1300,"rock: put the clothes in the dryer"),
     (6.2,8.2,1300,"best two out of three"),(8.2,9.7,1300,"paper wins. rules are rules"),(9.7,99,1300,"sorry, clothes")],"funkorama"),
+ "kendama":([("../dec28amz/IMG_0975.mov",0,1.45,1.75,ASIS)]+[("../dec28amz/IMG_0973.mp4",a,d,1.0,"crop=iw*.92:ih*.92:iw*.04:0,"+ASIS709) for a,d in ((16.0,2.6),(20.5,2.6),(24.0,5.8))],   # owner OK Dec 28: toy exception
+   [(0,2.5,300,"my teenager: too old for toys"),(2.5,5.1,300,"also my teenager:"),(5.1,7.7,300,"&ldquo;one more try&rdquo;"),(7.7,10.3,300,"(it was not one more try)"),(10.3,99,300,"his phone is somewhere. he hasn&rsquo;t noticed")],"funkorama"),
  "followwalk":([("IMG_0927.mov",0,4.0,1.9,ASIS)],[(0,99,0,"FOLLOW")],"lobby_time"),   # owner asked for this follow-back trend, trial reel only
  "drawer":([("IMG_0940.mp4",0.7,5.6,1.0,"crop=540:960:90:0,"+UP+"null")],
    [(0,2.4,1330,"the drawer I organized last january"),(2.4,99,1330,"we keep pretzel salt. we have never made a pretzel.")],"funkorama"),
