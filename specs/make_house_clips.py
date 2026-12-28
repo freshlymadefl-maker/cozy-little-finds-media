@@ -4,7 +4,7 @@ import sys, pathlib, subprocess
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import make_giftcard as G
 ROOT=G.C.ROOT; R=ROOT.parent/"amzvid"/"raw"/"dec28house"; OUT=ROOT/"posts"/"house"; OUT.mkdir(parents=True,exist_ok=True)
-TM="setparams=color_trc=bt2020-10,zscale=t=linear,format=gbrpf32le,zscale=p=bt709,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,"
+TM="zscale=m=gbr:r=pc,format=gbrp10le,lut3d=file=specs/iphone_hlg.cube:interp=tetrahedral,zscale=p=709:t=709:m=709:r=tv:pin=709:tin=709:min=gbr:rin=pc,format=yuv420p,"   # iphone_lut.py: rich color, clean whites (run from the media repo)
 UP="scale=1080:1920:flags=lanczos,setsar=1,"
 # COLOR (owner, Dec 28 2026): "keep all the videos the color that they are as they were recorded". TM only makes iPhone HDR play correctly (same light, same color). NO eq, no grade, ever.
 ASIS=TM+UP+"null"; ASIS709=UP+"null"
