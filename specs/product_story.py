@@ -8,14 +8,14 @@ from PIL import Image, ImageChops
 OUT = G.C.ROOT/"posts"/"stories"
 F = '<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@600;700&display=block" rel="stylesheet">'
 COL = {"cherry": ("#6E1423", "#FBF6EE"), "pink": ("#F3C3CB", "#6E1423"), "butter": ("#F4EDB4", "#2A1F1B"), "blue": ("#B4C9D3", "#2A1F1B")}
-DISC = {"amazon": "#ad As an Amazon Associate I earn from qualifying purchases.", "target": "#TargetPartner #ClubTarget I may earn rewards from purchases.", "own": "from my own shop"}
+DISC = {"amazon": "#ad", "target": "#TargetPartner #ClubTarget", "own": "from my own shop"}
 def lab(t, y, tilt, c):
     b, f = COL[c]
     return f'<div style="position:absolute;left:0;right:0;top:{y}px;text-align:center"><span style="display:inline-block;background:{b};color:{f};font:500 58px/1.18 Lora;padding:14px 30px 18px;transform:rotate({tilt}deg);white-space:nowrap">{t}</span></div>'
 def over(im, html):
     t = G.png("pst", F+html); ov = Image.open(t).convert("RGBA"); im.paste(ov, (0, 0), ov); ov.close(); pathlib.Path(t).unlink(); return im
 def finish(im, name, labels, disc):
-    d = f'<div style="position:absolute;left:0;right:0;top:1500px;text-align:center"><span style="background:#fff;color:#111;font:600 27px Inter;padding:12px 20px;border-radius:10px;display:inline-block">{DISC[disc]}</span></div>'
+    d = f'<div style="position:absolute;left:0;right:0;top:1500px;text-align:center"><span style="background:rgba(20,14,12,.38);color:#fff;font:600 28px Inter;padding:7px 16px 8px;border-radius:30px;display:inline-block">{DISC[disc]}</span></div>'
     over(im, "".join(lab(*l) for l in labels)+d); p = OUT/f"{name}.jpg"; im.save(p, quality=93); return im
 def single(name, photo, labels, disc, dx=.5):
     im = Image.open(photo).convert("RGB"); k = max(1080/im.width, 1920/im.height); im = im.resize((round(im.width*k), round(im.height*k)), Image.LANCZOS)

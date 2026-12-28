@@ -16,9 +16,9 @@ def make(name, photo, disc, top, under):
     im = im.crop((x, y, x+1080, y+1920))
     if photo.isdigit(): p.unlink()
     box = lambda t, y: f'<div style="position:absolute;left:130px;top:{y}px;background:#111;color:#fff;font:700 62px Inter,Arial;letter-spacing:-1.5px;padding:18px 28px 20px;border-radius:14px;white-space:nowrap">{t}</div>'
-    d = {"amazon":"#ad As an Amazon Associate I earn<br>from qualifying purchases.","target":"#TargetPartner I may earn<br>rewards from purchases.","own":"from my own shop"}[disc]
+    d = {"amazon":"#ad","target":"#TargetPartner","own":"from my own shop"}[disc]
     h = G.C.FONT + "".join(box(t, 694-128*(len(top)-1-i)) for i, t in enumerate(top)) + box(under, 1130)
-    h += f'<div style="position:absolute;left:130px;top:1470px;background:#fff;color:#111;font:600 32px Inter,Arial;padding:14px 22px;border-radius:12px">{d}</div>'
+    h += f'<div style="position:absolute;left:130px;top:1470px;background:rgba(20,14,12,.38);color:#fff;font:600 28px Inter,Arial;padding:7px 16px 8px;border-radius:30px">{d}</div>'
     t = G.png("ps", h); ov = Image.open(t).convert("RGBA"); im.paste(ov, (0,0), ov); ov.close(); pathlib.Path(t).unlink()
     out = OUT/f"{name}.jpg"; im.save(out, quality=92); print(out)
 if __name__ == "__main__":
