@@ -22,4 +22,4 @@ def make(name, clip, ss, lines, top, under, disc, mark=(760, 330), T=5.0):
     P.make(f"{name}-2", str(still), disc, top, under)
     for p in tmp+[still]: p.unlink(missing_ok=True)
 if __name__ == "__main__":
-    make("sample-candles", G.C.ROOT.parent/"amzvid/stock/gal/20382698.mp4", 0.5, ["reasons i'm fine:", "one candle", "two candles"], ["ok, eleven candles"], "still fine", "amazon", (770, 420))
+    make("sample-candles", G.C.ROOT.parent/"amzvid/stock/gal/20382698.mp4", 10.5, ["reasons i'm fine:", "one candle", "two candles"], ["ok, eleven candles"], "still fine", "amazon", (770, 420))
