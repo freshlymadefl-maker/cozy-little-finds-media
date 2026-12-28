@@ -81,11 +81,21 @@ R["books"] = dict(tag="#TargetPartner #ClubTarget #TargetFave", song="easy_lemon
    ("gal/15283209", "the one I read", ["AS A KID"], 150, "raw:IMG_0123@1.2", "he just wanted a button", "cream", 2.7),
    ("lw/12742709", "the one that", ["MAKES ME CRY"], 116, "raw:IMG_0122@1", "it&rsquo;s about crocodiles", "pink", 2.7),
    ("gal/7303029", "bedtime:", ["SORTED"], 170, "raw:IMG_0124@0.8", "five more minutes, they said", "blue", 2.7)])
+# TRIED Dec 28, NOT USED: the haul was filmed in dim light, true colors look dark and orange. Kept the older makeup reels.
+R["elf"] = dict(tag="#TargetPartner #ClubTarget", song="lobby_time", mark="pink", top=300, sc=[
+   ("raw:haul2/IMG_0083@75.8x1", "pores?", ["NEVER MET HER"], 116, None, "she sounds stressed", "pink", 3),
+   ("val/5874142", "e.l.f. putty primer,", ["$11"], 210, "raw:haul2/IMG_0083@76.8", "I checked twice", "cream", 2.8),
+   ("gal/7303029", "survives school pickup and", ["ONE EMOTIONAL","EMAIL"], 116, None, "possibly two", "pink", 2.6)])
+R["nyx"] = dict(tag="#TargetPartner #ClubTarget", song="funkorama", mark="pink", top=300, sc=[
+   ("raw:haul2/IMG_0083@54.6x1", "NYE lips. the tingling", ["IS NORMAL"], 150, None, "that&rsquo;s how you know it&rsquo;s working", "pink", 3),
+   ("gal/15283209", "NYX Duck Plump,", ["$12.99"], 180, "raw:haul2/IMG_0083@55.6", "cheaper than therapy", "cream", 2.8),
+   ("gal/34485264", "midnight kiss", ["SOLD","SEPARATELY"], 126, None, "the couch is a great date", "pink", 2.6)])
+def rawp(f): return ROOT.parent/"amzvid/raw"/(f if "/" in f else "dec13/"+f)
 def run(*a): subprocess.run(["ffmpeg","-v","error","-y",*map(str,a)], check=True)
 def product(path, out, two=False):
     """cutouts float with a shadow; plain-white or gray studio photos become a tilted white-framed sticker"""
     if str(path).startswith("raw:"):
-        f, ss = path[4:].split("@"); run("-ss",ss,"-i",ROOT.parent/f"amzvid/raw/dec13/{f}.MOV","-frames:v","1","-vf","scale=1080:1920,"+TM+"crop=1080:1260:0:250",out)
+        f, ss = path[4:].split("@"); run("-ss",ss,"-i",str(rawp(f))+".MOV","-frames:v","1","-vf","scale=1080:1920,"+TM+"crop=1080:1260:0:250",out)
         Image.open(out).convert("RGB").resize((626, 730), Image.LANCZOS).save(out)
         return f'<img src="{out.as_uri()}" style="border:18px solid #fff;border-radius:30px;box-shadow:0 24px 54px rgba(0,0,0,.45)">'
     im = Image.open(path).convert("RGBA")
@@ -109,8 +119,8 @@ def layer(key, i, s, tag):
     o = G.png(f"fun_{key}{i}", h); p.unlink(missing_ok=True); return o
 def bgclip(key, i, bg, d):
     if str(bg).startswith("raw:"):          # raw:IMG_0119@0.2x0.7 = start 0.2s, speed 0.7, right iPhone colors
-        import re; m = re.match(r"raw:(\w+)@([\d.]+)x([\d.]+)", bg); f, ss, sp = m[1], float(m[2]), float(m[3]); s = OUT/f"_{key}b{i}.mp4"
-        run("-threads","2","-ss",ss,"-i",ROOT.parent/f"amzvid/raw/dec13/{f}.MOV","-an","-vf","scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"+TM+f"setpts=(PTS-STARTPTS)/{sp},fps=30,tpad=stop_mode=clone:stop_duration=2,setsar=1","-t",d,"-c:v","libx264","-preset","veryfast","-crf","16",s); return s
+        import re; m = re.match(r"raw:([\w/]+)@([\d.]+)x([\d.]+)", bg); f, ss, sp = m[1], float(m[2]), float(m[3]); s = OUT/f"_{key}b{i}.mp4"
+        run("-threads","2","-ss",ss,"-i",str(rawp(f))+".MOV","-an","-vf","scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"+TM+f"setpts=(PTS-STARTPTS)/{sp},fps=30,tpad=stop_mode=clone:stop_duration=2,setsar=1","-t",d,"-c:v","libx264","-preset","veryfast","-crf","16",s); return s
     s = OUT/f"_{key}b{i}.mp4"; n = round(d*30); bg = str(bg); dx = .5
     if bg[-4:-2] == ":." or ":." in bg[3:]: bg, dx = bg.rsplit(":", 1); dx = float(dx)
     if bg.endswith(".jpg"):
