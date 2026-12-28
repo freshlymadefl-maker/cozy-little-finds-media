@@ -74,16 +74,20 @@ R = {
    ("drinks/4482127", "bring your robe.", ["BRUNCH IS","AT 11"], 146, None, "it&rsquo;s all linked in my bio", "pink", 2.2)]),
 }
 TM = "zscale=m=gbr:r=pc,format=gbrp10le,lut3d=file=specs/iphone_hlg.cube:interp=tetrahedral,zscale=p=709:t=709:m=709:r=tv:pin=709:tin=709:min=gbr:rin=pc,format=yuv420p,"   # approved iPhone color; run from the repo root
-R["books"] = dict(tag="#TargetPartner #ClubTarget #TargetFave", song="easy_lemon", mark="pink", top=300, sc=[
-   ("raw:IMG_0118@0.5x1", "books every kid", ["SHOULD OWN"], 126, None, "fight me", "pink", 2.8),
-   ("raw:IMG_0118@3.3x1", "the one with", ["NO PICTURES"], 122, None, "it makes me say &lsquo;blork&rsquo;", "cream", 2.8),
-   ("raw:IMG_0119@0.1x1", "the one about", ["TOAST"], 180, None, "he is trying his best", "pink", 3),
-   ("raw:IMG_0123@0x0.6", "the one I read", ["AS A KID"], 150, None, "he just wanted a button", "blue", 2.5),
-   ("raw:IMG_0122@0x0.7", "the one that", ["MAKES ME CRY"], 116, None, "it&rsquo;s about crocodiles", "pink", 2.6),
-   ("raw:IMG_0124@0x0.5", "bedtime:", ["SORTED"], 170, None, "five more minutes, they said", "cream", 2.5)])
+R["books"] = dict(tag="#TargetPartner #ClubTarget #TargetFave", song="easy_lemon", mark="pink", sc=[   # product "raw:IMG@start" = frame of the owner's clip, right colors
+   ("calm/13944289", "books every kid", ["SHOULD OWN"], 126, None, "fight me", "pink", 2.4),
+   ("val/5874142", "the one with", ["NO PICTURES"], 122, "raw:IMG_0118@5.9", "it makes me say &lsquo;blork&rsquo;", "cream", 2.8),
+   ("fondue/15462802", "the one about", ["TOAST"], 180, "raw:IMG_0119@0.4", "he is trying his best", "blue", 2.7),
+   ("gal/15283209", "the one I read", ["AS A KID"], 150, "raw:IMG_0123@1.2", "he just wanted a button", "cream", 2.7),
+   ("lw/12742709", "the one that", ["MAKES ME CRY"], 116, "raw:IMG_0122@1", "it&rsquo;s about crocodiles", "pink", 2.7),
+   ("gal/7303029", "bedtime:", ["SORTED"], 170, "raw:IMG_0124@0.8", "five more minutes, they said", "blue", 2.7)])
 def run(*a): subprocess.run(["ffmpeg","-v","error","-y",*map(str,a)], check=True)
 def product(path, out, two=False):
     """cutouts float with a shadow; plain-white or gray studio photos become a tilted white-framed sticker"""
+    if str(path).startswith("raw:"):
+        f, ss = path[4:].split("@"); run("-ss",ss,"-i",ROOT.parent/f"amzvid/raw/dec13/{f}.MOV","-frames:v","1","-vf","scale=1080:1920,"+TM+"crop=1080:1260:0:250",out)
+        Image.open(out).convert("RGB").resize((626, 730), Image.LANCZOS).save(out)
+        return f'<img src="{out.as_uri()}" style="border:18px solid #fff;border-radius:30px;box-shadow:0 24px 54px rgba(0,0,0,.45)">'
     im = Image.open(path).convert("RGBA")
     if path.suffix == ".png":
         im = im.crop(im.getbbox()); k = min((620 if two else 740)/im.height, 720/im.width); im = im.resize((round(im.width*k), round(im.height*k)), Image.LANCZOS); im.save(out)
