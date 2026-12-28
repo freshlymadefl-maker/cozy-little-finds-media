@@ -9,6 +9,8 @@ J = {  # name: (pexels id, crop centering, lines, box top)
  "cheese": ("11406466", (.5,.5), ["dec 28. cheese for breakfast,","cheese for lunch and","&lsquo;a little snack.&rsquo;","no further questions."], 500),
  "pajamas": ("18267776", (.5,.6), ["new year, same me.","better pajamas though."], 150),
  "return": ("30569741", (.6,.6), ["went to return one sweater.","came home with two.","that&rsquo;s called balance."], 250),
+ "candles": ("7260249", (.5,.4), ["my resolution: buy fewer candles.","me, holding three candles:","starting tomorrow."], 1010),
+ "nospend": ("14275561", (.5,.5), ["no-spend january is going great.","everything is in the cart","for february me."], 960),
  "reset": ("6633533", (.5,.5), ["january 3. i have said","the word &lsquo;reset&rsquo; eleven times.","nothing has been reset."], 170),
 }
 def make(k):
@@ -19,6 +21,6 @@ def make(k):
     p = G.png("pj_"+k, h); ov = Image.open(p).convert("RGBA").crop((0,0,1080,1350)); im.paste(ov,(0,0),ov); ov.close(); pathlib.Path(p).unlink(); im.save(OUT/f"{k}.jpg", quality=93)
 if __name__ == "__main__":
     for k in sys.argv[1:] or J: make(k)
-    s = Image.new("RGB",(4*440,540),"white")
+    s = Image.new("RGB",(len(J)*440,540),"white")
     for i,k in enumerate(J): s.paste(Image.open(OUT/f"{k}.jpg").resize((432,540)),(i*440,0))
     s.save(OUT/"_sheet.jpg")
