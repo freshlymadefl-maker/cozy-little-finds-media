@@ -26,11 +26,11 @@ def build():
         ins += ["-ss", "0.5", "-t", "4", "-i", str(ST/f"{f}.mp4")]
         p.append(f"[{i}:v]fps=30,scale=1120:1992:force_original_aspect_ratio=increase,crop=1120:1992,setsar=1,tpad=stop_mode=clone:stop_duration=4,trim=duration=4,setpts=PTS-STARTPTS,scale=w='trunc(1120*(1+0.05*t/4)/2)*2':h=-2:eval=frame,crop=1080:1920,setsar=1,eq=brightness=-0.06:saturation=0.95[c{i}]")
     ins += ["-loop", "1", "-t", "3.5", "-i", str(BK/"photo_10477130.jpg"), "-i", str(t), "-loop", "1", "-t", "3.5", "-i", str(e), "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
-    a8 = M.asterisk(OUT/"_a8.png", "lemon", 8); a6 = M.asterisk(OUT/"_a6.png", "lemon", 6, thick=.19)
+    a8 = M.doodle(OUT/"_a8.png", "lemon", 4, thick=.13, seed=7); a6 = M.doodle(OUT/"_a6.png", "lemon", 3, thick=.16, seed=5)
     ins += ["-loop","1","-framerate","30","-t","15.5","-i",str(a8),"-loop","1","-framerate","30","-t","15.5","-i",str(a6)]
     # (input, size, center x, center y, wiggle phase, start, end): stop-motion wiggle, 3 steps a second
-    MARKS = [(7,220,945,275,0,0,12),(8,120,165,1240,1,0,12),(7,84,255,1335,2,0,12),
-             (8,190,865,470,0,12,15.5),(7,130,215,1075,1,12,15.5),(8,80,880,1235,2,12,15.5)]
+    MARKS = [(7,245,940,275,0,0,12),(8,135,165,1240,1,0,12),(7,98,258,1340,2,0,12),
+             (8,205,865,470,0,12,15.5),(7,145,215,1075,1,12,15.5),(8,92,880,1235,2,12,15.5)]
     fc = ";".join(p) + (";[c0][c1][c2]concat=n=3:v=1:a=0[v];[v][4:v]overlay=0:0,format=yuv420p,setsar=1[a];"
         "[3:v]fps=30,scale=1296:2304:force_original_aspect_ratio=increase,crop=1296:2304,boxblur=22,eq=brightness=-0.20,scale=1080:1920,setsar=1[b];"
         "[b][5:v]overlay=0:0:shortest=1,scale=w='trunc(1080*(1+0.02*t/3.5)/2)*2':h=-2:eval=frame,crop=1080:1920,setsar=1,fps=30,format=yuv420p[d];[a][d]concat=n=2:v=1:a=0[m0]")
