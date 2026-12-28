@@ -90,6 +90,13 @@ R["nyx"] = dict(tag="#TargetPartner #ClubTarget", song="funkorama", mark="pink",
    ("raw:haul2/IMG_0083@54.6x1", "NYE lips. the tingling", ["IS NORMAL"], 150, None, "that&rsquo;s how you know it&rsquo;s working", "pink", 3),
    ("gal/15283209", "NYX Duck Plump,", ["$12.99"], 180, "raw:haul2/IMG_0083@55.6", "cheaper than therapy", "cream", 2.8),
    ("gal/34485264", "midnight kiss", ["SOLD","SEPARATELY"], 126, None, "the couch is a great date", "pink", 2.6)])
+R["sleep"] = dict(tag="#ad", song="lobby_time", mark="blue", sc=[   # Dec 28: owner's "Sleep, But Make It a Hobby" list, amzn.to/4uhn8Nc
+   ("lw/17041569", "my new hobby", ["IS SLEEP"], 160, None, "I take it very seriously", "blue", 2.6),
+   ("calm/9969031", "the equipment:", ["WEIGHTED","EYE MASK"], 132, None, "a do not disturb sign for my face", "pink", 2.7),
+   ("lw/34208854", "the home field:", ["SILK","PILLOWCASE"], 122, None, "my hair has standards now", "cherry", 2.6),
+   ("lw/17713400", "the coach:", ["WHITE NOISE","MACHINE"], 112, None, "drowns out &lsquo;mom?&rsquo;", "butter", 2.7),
+   ("calm/10758621", "the uniform:", ["FUZZY","SLIPPERS"], 136, None, "worn to exactly nowhere", "pink", 2.6),
+   ("calm/38772410", "bedtime:", ["8:45 PM"], 170, None, "undefeated since Tuesday", "blue", 2.4)])
 def rawp(f): return ROOT.parent/"amzvid/raw"/(f if "/" in f else "dec13/"+f)
 def run(*a): subprocess.run(["ffmpeg","-v","error","-y",*map(str,a)], check=True)
 def product(path, out, two=False):
