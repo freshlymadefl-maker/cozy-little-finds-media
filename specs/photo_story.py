@@ -18,8 +18,10 @@ def make(name, photo, disc, top, under):
     box = lambda t, y: f'<div style="position:absolute;left:130px;top:{y}px;background:#111;color:#fff;font:700 62px Inter,Arial;letter-spacing:-1.5px;padding:18px 28px 20px;border-radius:14px;white-space:nowrap">{t}</div>'
     d = {"amazon":"#ad","target":"#TargetPartner","own":""}[disc]
     h = G.C.FONT + "".join(box(t, 694-128*(len(top)-1-i)) for i, t in enumerate(top)) + box(under, 1130)
-    h += f'<div style="position:absolute;left:130px;top:1470px;background:rgba(20,14,12,.38);color:#fff;font:600 28px Inter,Arial;padding:7px 16px 8px;border-radius:30px">{d}</div>'
-    if not d: h = h[:h.rindex('<div style="position:absolute;left:130px;top:1470px')]
+    # Club Target rule: the tag must be easy to see and near the link; Amazon's stays lower and lighter
+    ty, op = (1268, .66) if disc == "target" else (1470, .38)
+    h += f'<div style="position:absolute;left:130px;top:{ty}px;background:rgba(20,14,12,{op});color:#fff;font:600 28px Inter,Arial;padding:7px 16px 8px;border-radius:30px">{d}</div>'
+    if not d: h = h[:h.rindex('<div style="position:absolute;left:130px')]
     t = G.png("ps", h); ov = Image.open(t).convert("RGBA"); im.paste(ov, (0,0), ov); ov.close(); pathlib.Path(t).unlink()
     out = OUT/f"{name}.jpg"; im.save(out, quality=92); print(out)
 if __name__ == "__main__":

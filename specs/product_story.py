@@ -1,6 +1,6 @@
 """Product Stories (owner, Dec 28 2026: likes @brittanyyoungofficial's big product photos + tilted color labels, but with REAL link stickers, never "reply for the link").
 single(out, photo, labels, disc)  = one photo full screen.   collage(out, [(photo, x, y, height)], labels, disc) = products on white.
-labels = [(text, top_px, tilt_deg, color)]; Meta's sticker lands at y 880-1040, so keep labels out of that band. preview() draws a stand-in sticker, never upload that one."""
+labels = [(text, top_px, tilt_deg, color)]; Meta's sticker lands at y 880-1040, so keep labels out of that band (Target: keep 880-1120 clear, its #TargetPartner tag sits right under the link, a Club Target rule). preview() draws a stand-in sticker, never upload that one."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import make_giftcard as G
@@ -15,7 +15,7 @@ def lab(t, y, tilt, c):
 def over(im, html):
     t = G.png("pst", F+html); ov = Image.open(t).convert("RGBA"); im.paste(ov, (0, 0), ov); ov.close(); pathlib.Path(t).unlink(); return im
 def finish(im, name, labels, disc):
-    d = f'<div style="position:absolute;left:0;right:0;top:1500px;text-align:center"><span style="background:rgba(20,14,12,.38);color:#fff;font:600 28px Inter;padding:7px 16px 8px;border-radius:30px;display:inline-block">{DISC[disc]}</span></div>'
+    d = f'<div style="position:absolute;left:0;right:0;top:{1062 if disc=="target" else 1500}px;text-align:center"><span style="background:rgba(20,14,12,{.66 if disc=="target" else .38});color:#fff;font:600 28px Inter;padding:7px 16px 8px;border-radius:30px;display:inline-block">{DISC[disc]}</span></div>'
     if not DISC[disc]: d = ""
     over(im, "".join(lab(*l) for l in labels)+d); p = OUT/f"{name}.jpg"; im.save(p, quality=93); return im
 def single(name, photo, labels, disc, dx=.5):
