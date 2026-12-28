@@ -1,0 +1,5 @@
+file 'C:/Users/18134/OneDrive/Desktop/Claude/Cozy Little Finds/cozy-little-finds-media/specs/tmp/d31-nye_00.mp4'
+file 'C:/Users/18134/OneDrive/Desktop/Claude/Cozy Little Finds/cozy-little-finds-media/specs/tmp/d31-nye_01.mp4'
+file 'C:/Users/18134/OneDrive/Desktop/Claude/Cozy Little Finds/cozy-little-finds-media/specs/tmp/d31-nye_02.mp4'
+file 'C:/Users/18134/OneDrive/Desktop/Claude/Cozy Little Finds/cozy-little-finds-media/specs/tmp/d31-nye_03.mp4'
+file 'C:/Users/18134/OneDrive/Desktop/Claude/Cozy Little Finds/cozy-little-finds-media/specs/tmp/d31-nye_04.mp4'

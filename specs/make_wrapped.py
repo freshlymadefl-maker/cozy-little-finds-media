@@ -42,7 +42,7 @@ S["03"] = f"""<body style="background:{GRN}">
 
 S["04"] = f"""<body style="background:{RED}">
 <div class="ab a" style="left:110px;right:110px;top:110px;text-align:center;font-size:104px;color:{CREAM}">Most played track</div>
-<div class="ab" style="left:170px;right:170px;top:270px;height:580px;border-radius:22px;background:url({I('capcut/porch.jpg')}) center 70%/cover;box-shadow:0 18px 40px rgba(0,0,0,.25)"></div>
+<div class="ab" style="left:170px;right:170px;top:270px;height:580px;border-radius:22px;background:url({I('capcut/boxes.jpg')}) center 70%/cover;box-shadow:0 18px 40px rgba(0,0,0,.25)"></div>
 <div class="ab a" style="left:110px;right:110px;top:890px;text-align:center;font-size:118px;color:{CREAM}">Out for delivery</div>
 <div class="ab" style="left:110px;right:110px;top:1030px;text-align:center;font:700 36px Montserrat;color:{CREAM}">On repeat since Black Friday</div>
 <div class="ab" style="left:200px;right:200px;top:1110px;height:8px;border-radius:4px;background:rgba(251,243,230,.45)"><div style="width:78%;height:100%;background:{CREAM};border-radius:4px"></div>

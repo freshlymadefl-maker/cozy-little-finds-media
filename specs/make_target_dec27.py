@@ -10,17 +10,18 @@ import make_target_dec26 as M, make_tt_music as T
 from make_target_dec26 import RED, LEMON, BLUE, CREAM, INK, shot, ov, card, full, TMP
 M.SRC = M.ROOT / "src/target/dec27"; OUT = M.ROOT / "posts/target/dec27"; OUT.mkdir(parents=True, exist_ok=True)
 T.TRACKS = [("lobby_time.mp3", 2), ("easy_lemon.mp3", 2), ("funkorama.mp3", 2)]
+PINK, BLOOD = "#F2B5B5", "#8E2A3A"   # owner Dec 28: never red + yellow together
 TAG = "#TargetPartner #ClubTarget #Target"
 
 
 def end(box, lst, t):
-    return (f'<body style="background:{RED}">', ov(box, t, y=640, bg=CREAM, extra=f'<div class="c" style="top:930px;font:500 42px/1.5 Lora;color:{CREAM}">{lst}</div>'), 3)
+    return (f'<body style="background:{BLOOD}">', ov(box, t, y=640, bg=CREAM, extra=f'<div class="c" style="top:930px;font:500 42px/1.5 Lora;color:{CREAM}">{lst}</div>'), 3)
 
 
 def scenes(k):
     if k == "play":
         t = f'<span style="font-size:28px">{TAG}BullseyesPlayground</span>'
-        return [(card("mini2.jpg", LEMON), ov("why is the Target<br>dollar spot this cute", t, bg=RED, fg=CREAM), 2.6),
+        return [(card("mini2.jpg", PINK), ov("why is the Target<br>dollar spot this cute", t, bg=RED, fg=CREAM), 2.6),
                 (card("mini3.jpg", BLUE), ov("$3 mini calendar.<br>it comes in its own frame", t), 2.4),
                 (card("desk2.jpg", LEMON), ov("$5 desk calendar with<br>the sticky notes built in", t, bg=CREAM), 2.4),
                 (card("stat1.jpg", BLUE), ov("and this?<br>not a book", t), 1.9),
@@ -29,7 +30,7 @@ def scenes(k):
     if k == "bored":
         t = TAG + "BoredomBusters"
         return [(full("roll3.jpg"), ov("day 9 of winter break.<br>send crafts", t), 2.4),
-                (card("butt3.jpg", LEMON), ov("$5: paint your own<br>ceramic butterfly", t, bg=RED, fg=CREAM), 2.6),
+                (card("butt3.jpg", PINK), ov("$5: paint your own<br>ceramic butterfly", t, bg=RED, fg=CREAM), 2.6),
                 (card("roll4.jpg", BLUE), ov("$5: a whole roll<br>of coloring", t), 2.4),
                 (card("bead2.jpg", LEMON), ov("$10: melty beads that<br>turn into tiny sushi", t, bg=CREAM), 2.6),
                 end("3 quiet afternoons.<br>$20 total", "Mondo Llama Ceramic Butterfly Kit $5<br>Mondo Llama Coloring Roll $5<br>Mondo Llama Melty Beads Kit $10", t)]
@@ -39,11 +40,11 @@ def scenes(k):
                 (card("owala.jpg", BLUE), ov("1. drink the water", t, y=390), 2.3),
                 (card("gran1.jpg", LEMON), ov("2. eat the protein granola<br>($4.99, honey oat)", t, bg=CREAM), 2.4),
                 (card("mat3.jpg", BLUE), ov("3. unroll the $15 mat", t, y=390), 2.2),
-                (card("mat1.jpg", LEMON), ov("standing on it counts", t, y=390, bg=RED, fg=CREAM), 2.0),
+                (card("mat1.jpg", PINK), ov("standing on it counts", t, y=390, bg=RED, fg=CREAM), 2.0),
                 end("small habits.<br>very small", "Owala 24oz FreeSip $29.99<br>Good &amp; Gather Protein Granola $4.99<br>All In Motion Yoga Mat $15", t)]
     t = TAG + "FreshStart"
     return [(card("plan1.jpg", BLUE), ov("my whole 2027 reset<br>cost $12.99", t), 2.6),
-            (card("plan3.jpg", LEMON), ov("$7.99 planner, so my<br>brain can clock out", t, bg=RED, fg=CREAM), 2.8),
+            (card("plan3.jpg", PINK), ov("$7.99 planner, so my<br>brain can clock out", t, bg=RED, fg=CREAM), 2.8),
             (card("tray1.jpg", BLUE), ov("$3 for three<br>drawer trays", t), 2.4),
             (card("long1.jpg", LEMON), ov("$2 for the long ones", t, y=390, bg=CREAM), 2.4),
             end("one drawer at a time.<br>that's the resolution", "Blue Sky 2027 Weekly Planner $7.99<br>Brightroom 3pk Medium Trays $3<br>Brightroom 3pk Long Trays $2", t)]
