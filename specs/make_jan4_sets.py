@@ -49,13 +49,12 @@ SMY = {
 
 BLOOM = {
  "jan05": dict(bg="dec2/cocoa.jpg", pos="center 50%", size=124, top=150,
-   lines=["My", "Amazon List", "For Not", "Leaving", "The House", "Until", "March"], tag="6 things, zero plans →",
+   lines=["My", "Amazon List", "For Not", "Leaving", "The House", "Until", "March"], tag="5 things, zero plans →",
    items=[("col/robe_c.png", "A plush <i>robe</i>. Getting dressed is optional now."),
           ("col/BDWCC27064_STONE_MULTI_FRONT.png", "<i>Barefoot Dreams</i> socks. Cold floors are not my problem."),
           ("col/B503_Java_1_HR.png", "The <i>throw</i> that never leaves the couch. Neither do I."),
           ("col/candle_c.png", "A <i>Voluspa</i> candle, so it smells like I have it together."),
-          ("col/pillow_c.png", "A satin pillowcase. <i>Beauty sleep</i>, technically."),
-          ("col/jellycat.png", "And a <i>Jellycat</i> bunny. Emotional support. Don't ask.")],
+          ("col/pillow_c.png", "A satin pillowcase. <i>Beauty sleep</i>, technically.")],  # Dec 28: plush bunny out (owner: no toys)
    a="Want every link?", b="Hibernation starts tonight.", pill="Link in bio → Amazon storefront"),
  "jan07": dict(bg="dec2/him.jpg", pos="center 50%", size=124, top=140,
    lines=["Everything", "He Got", "For", "Christmas", "That I'm", "Now", "Using"], tag="he hasn't noticed yet →",
