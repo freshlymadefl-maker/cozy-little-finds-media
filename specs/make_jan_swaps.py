@@ -20,7 +20,13 @@ LISTS = {
    [("gal/20382698",11),("val/6575922",1),("drinks/7270490",1)], "easy_lemon", "pink"),
  "cart": ("what&rsquo;s in my cart<br>at 11pm", ["one nice lamp. for the life I&rsquo;m about to have", "a second lamp. for balance",
    "vitamins I will take twice", "a label maker. I have labeled nothing", "tape. I only checked out the tape"],
-   [("ny/6263194",1),("ny/6343809",1),("ny/34774896",1)], "lobby_time", "blue"),
+   [("calm/10374888",1),("ny/6343809",1),("calm/6837581",1)], "lobby_time", "blue"),   # brighter Dec 28 (owner OK)
+ "weekend": ("how to survive a<br>3-day weekend", ["one outing a day. the library is free and warm", "breakfast for dinner. nobody complains",
+   "build the fort Friday. it lives there till Monday", "everyone gets a screen hour. make it your nap", "Monday bedtime is 7:30. yours too"],
+   [("fondue/6618573",1),("calm/6791586",1),("fondue/34145275",1)], "easy_lemon", "pink"),
+ "texts": ("texts every mom friend<br>has sent", ["&lsquo;omw!&rsquo; (still in the shower)", "&lsquo;we need to do dinner soon&rsquo; (since 2024)",
+   "&lsquo;wait is it pajama day or picture day&rsquo;", "&lsquo;omg just seeing this&rsquo; (saw it Tuesday)", "&lsquo;wine?&rsquo; (a complete sentence)"],
+   [("gal/7575691",1),("gal/8085048",1),("drinks/37141469",1)], "funkorama", "lemon"),
 }
 STACKS = {
  "alone": ([("lw/17713400",1),("lw/17041569",1),("lw/7577435",1),("gift/5607537",1)], "easy_lemon", "lemon",
