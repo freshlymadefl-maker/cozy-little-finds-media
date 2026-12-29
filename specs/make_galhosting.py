@@ -24,8 +24,8 @@ def pngs():
     cov = base64.b64encode(b.getvalue()).decode()
     e = f'''{C.FONT}<div style="position:absolute;top:300px;left:130px;right:130px;text-align:center;color:#2A1F1B">
       <div style="display:inline-block;background:#FBF6EE;color:#6E1423;padding:16px 34px 22px;font:600 60px 'Playfair Display';letter-spacing:-1.5px;border-radius:14px">all 5 are from this book</div>
-      <img src="data:image/jpeg;base64,{cov}" style="width:560px;display:block;margin:34px auto 34px;box-shadow:0 10px 30px rgba(80,20,35,.28)">
-      <div style="display:inline-block;background:#FBF6EE;padding:16px 28px;border-radius:14px;font:700 38px Montserrat">30 recipes, 40+ games, 150+ cards</div><br>
+      <img src="data:image/jpeg;base64,{cov}" style="width:510px;display:block;margin:30px auto 30px;box-shadow:0 10px 30px rgba(80,20,35,.28)">
+      <div style="display:inline-block;background:#FBF6EE;padding:16px 28px;border-radius:14px;font:700 38px Montserrat">30 recipes, 40+ games, 150+ cards<br><span style="color:#6E1423">on Amazon, with Prime</span></div><br>
       <div style="display:inline-block;margin-top:20px;background:#6E1423;color:#FBF6EE;padding:18px 34px;border-radius:14px;font:700 44px Montserrat">comment FUNBOOK</div></div>'''
     with ThreadPoolExecutor(2) as x: return list(x.map(lambda z: G.png(*z), [("gh_tips",a),("gh_end",e)]))
 def build():
@@ -37,7 +37,7 @@ def build():
     ins += ["-i",str(t),"-i",str(e)]
     for d in (d1,d2): ins += ["-loop","1","-framerate","30","-t",str(T),"-i",str(d)]
     ins += ["-f","lavfi","-i","anullsrc=r=44100:cl=stereo"]
-    MARKS = [(6,190,945,295,0,0,T1),(7,110,150,H_CARD,1,0,T1),(6,170,865,470,0,T1,99),(7,120,215,1130,1,T1,99)]
+    MARKS = [(6,190,945,295,0,0,T1),(7,110,150,H_CARD,1,0,T1),(6,170,865,470,0,T1,99),(7,110,185,1300,1,T1,99)]
     fc = ";".join(p)+f";[c0][c1][c2][c3]concat=n=4:v=1:a=0[v];[v][4:v]overlay=0:0:enable='lt(t,{T1})'[x];[x][5:v]overlay=0:0:enable='gte(t,{T1})'[m0];[6:v]split=2[s6_0][s6_1];[7:v]split=2[s7_0][s7_1]"
     k = {6:0,7:0}
     for i,(inp,z,x,y,ph,t0,t1) in enumerate(MARKS):
