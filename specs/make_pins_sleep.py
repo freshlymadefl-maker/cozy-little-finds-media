@@ -16,10 +16,10 @@ TIPS = ["phone sleeps across the room", "one lamp. the big light is not invited"
         "a glass of water nobody else drank from", "asleep by 9. bring it up at breakfast"]
 rows = "".join(f'<div style="margin:0 0 22px;padding-left:52px;text-indent:-52px"><span style="display:inline-block;width:52px;text-indent:0;color:#6E1423">{i+1}.</span>{t}</div>' for i, t in enumerate(TIPS))
 PINS = {
- "hotel": ("6903157", (.5,.6), label("how to make your<br>bedroom feel like a hotel", 120, "#F4EDB4", "#2A1F1B", 68) + tag("the cozy list for tired moms", 1290)),
+ "hotel": ("6903157", (.5,.6), label("how to make your<br>bedroom feel like a hotel", 120, "#F4EDB4", "#2A1F1B", 68) + tag("tap for the cozy list &rarr;", 1290)),
  "routine": ("9616714", (.5,.5), label("a bedtime routine<br>for tired moms", 130, "#6E1423", "#FBF6EE") +
-   f'<div style="position:absolute;top:600px;left:95px;width:810px;box-sizing:border-box;background:#FBF6EE;border-radius:34px;padding:46px 44px 26px;color:#2A1F1B;font:600 43px \'DM Sans\';line-height:1.22">{rows}</div>'),
- "hobby": ("11137699", (.5,.7), label("sleep, but<br>make it a hobby", 120, "#F3C3CB", "#6E1423", 80) + tag("my Amazon list for better bedtimes", 1290)),
+   f'<div style="position:absolute;top:540px;left:95px;width:810px;box-sizing:border-box;background:#FBF6EE;border-radius:34px;padding:46px 44px 26px;color:#2A1F1B;font:600 43px \'DM Sans\';line-height:1.22">{rows}</div>' + tag("tap for my bedtime finds &rarr;", 1310, "#6E1423", "#FBF6EE")),
+ "hobby": ("11137699", (.5,.7), label("sleep, but<br>make it a hobby", 120, "#F3C3CB", "#6E1423", 80) + tag("tap for my Amazon list &rarr;", 1290)),
 }
 for k, (photo, c, body) in PINS.items():
     bg = ImageOps.fit(Image.open(SRC/f"{photo}.jpg").convert("RGB"), (1000,1500), Image.LANCZOS, centering=c)
