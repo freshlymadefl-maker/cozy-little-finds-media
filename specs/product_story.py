@@ -6,7 +6,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import make_giftcard as G
 from PIL import Image, ImageChops
 OUT = G.C.ROOT/"posts"/"stories"
-F = '<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@600;700&display=block" rel="stylesheet">'
+F = '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@700&display=block" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@600;700&display=block" rel="stylesheet">'
 COL = {"cherry": ("#6E1423", "#FBF6EE"), "pink": ("#F3C3CB", "#6E1423"), "butter": ("#F4EDB4", "#2A1F1B"), "blue": ("#B4C9D3", "#2A1F1B")}
 DISC = {"amazon": "#ad", "target": "#TargetPartner", "own": ""}
 def lab(t, y, tilt, c):
