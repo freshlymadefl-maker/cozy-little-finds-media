@@ -31,7 +31,7 @@ def dates():
       <div style="font:italic 500 40px 'Playfair Display';text-align:center;margin-bottom:38px">no sitter. no real pants.</div><div style="font:600 43px Montserrat;line-height:1.22">{items}</div></div>'''
     return dict(name="couchdate", music="lobby_time.mp3", color="blue",
         clips=[("feb/4786632",1.5,4.4),("feb/7677686",1,4.0),("feb/40077209",1,4.0),("feb/5614408",2,4.2)],
-        cards=[(a,0,12.4),(end(cov_dates(),"there are 50 of these","for tired parents","a real paperback on Amazon","COUCHDATE"),12.4,99)],
+        cards=[(a,0,12.4),(end(cov_dates(),"there are 50 of these","for tired parents","on Amazon, with Prime","COUCHDATE"),12.4,99)],
         marks=[(190,945,300,0,12.4),(110,150,1275,0,12.4),(170,865,470,12.4,99),(110,185,1300,12.4,99)])
 def party():
     steps = [("the day before","text them: “mine, 7pm. bring a bottle and one piece of news”"),("that morning","make the playlist. shower like it’s a spa day"),

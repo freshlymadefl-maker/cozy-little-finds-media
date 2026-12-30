@@ -24,6 +24,6 @@ B.S = [
     (SHEET, (.5, .5, 1.0), 2.6, 290, [("b", "ONE EPISODE BINGO", 100), ("s", "you were watching it anyway", 74)], (600, 800, page(8, (.05, .045, .96, .70)))),
     (TIN, (.5, .5, 1.1), 2.6, 290, [("b", "MOSTLY FREE", 124), ("s", "no sitter. no reservations.", 78)], (610, 840, page(34, (.05, .045, .96, .60)))),
     (HEARTS, (.5, .5, 1.1), 2.6, 290, [("b", "72 CARDS", 150), ("s", "love coupons you’ll actually use", 74)], (610, 800, page(79, (.09, .06, .91, .66)))),
-    (M, (.5, .5, 1.1), 2.6, 290, [("s", "for valentine’s, or a tuesday", 76), ("s", "paperback on amazon", 80)], (600, 710)),
+    (M, (.5, .5, 1.1), 2.6, 290, [("s", "for valentine’s, or a tuesday", 76), ("s", "on amazon, with prime", 80)], (600, 710)),
 ]
 if __name__ == "__main__": B.build(O / "kidsasleep-inside.mp4", O / "frames.jpg")
