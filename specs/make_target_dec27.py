@@ -29,10 +29,10 @@ def scenes(k):
                 end("came for milk.<br>left with a desk makeover", "Mini Calendar $3<br>Desktop Calendar with Sticky Notes $5<br>Stationery Set $5<br>all Bullseye's Playground", t)]
     if k == "bored":
         t = TAG + "BoredomBusters"
-        return [(full("roll3.jpg"), ov("day 9 of winter break.<br>send crafts", t), 2.4),
+        return [(full("roll3.jpg"), ov("the kids are bored.<br>send crafts", t), 2.4),
                 (card("butt3.jpg", PINK), ov("$5: paint your own<br>ceramic butterfly", t, bg=RED, fg=CREAM), 2.6),
-                (card("roll4.jpg", BLUE), ov("$5: a whole roll<br>of coloring", t), 2.4),
-                (card("bead2.jpg", LEMON), ov("$10: melty beads that<br>turn into tiny sushi", t, bg=CREAM), 2.6),
+                (card("roll4.jpg", LEMON), ov("$5: a whole roll<br>of coloring", t, bg=CREAM), 2.4),
+                (card("bead2.jpg", BLUE), ov("$10: melty beads that<br>turn into tiny sushi", t, bg=CREAM), 2.6),
                 end("3 quiet afternoons.<br>$20 total", "Mondo Llama Ceramic Butterfly Kit $5<br>Mondo Llama Coloring Roll $5<br>Mondo Llama Melty Beads Kit $10", t)]
     if k == "well":
         t = TAG + "WellnessReset"
